@@ -1,221 +1,449 @@
-<!DOCTYPE html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="theme-color" content="#141821">
-<title>Ruleta de estudio</title>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Final Psicología del Lenguaje</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<meta name="theme-color" content="#f6f0e4">
 <link rel="preconnect" href="https://fonts.googleapis.com">
-<link href="https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,600;7..72,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
-/* VOICE: calm study partner in your pocket.
-   IDEA: a game-show prize wheel turned into an oral-exam drill.
-   PICTURE: the wheel, 20 slices coloured by study block, filling the phone width.
-   COLOUR and TYPE: white / deep ink at night; five block colours; Lexend (designed for reading).
-   LAYOUT: mobile first: wheel, then a thumb-reach bottom bar; question opens as a full-screen sheet. */
-:root{color-scheme:light dark;--bg:light-dark(#ffffff,#10131a);--ink:light-dark(#141821,#eef1f6);--soft:light-dark(#5b6372,#a7afbd);--line:light-dark(#e3e6ec,#2a303c);--card:light-dark(#f5f7fa,#181c25);
---b1:#2f6fed;--b2:#e8590c;--b3:#0ca678;--b4:#ae3ec9;--b5:#e0a800;--no:#e03131;
---st:env(safe-area-inset-top,0px);--sb:env(safe-area-inset-bottom,0px)}
+/* VOICE everyday: app personal de estudio, cálida y académica (pedido de Eze)
+   IDEA un cuaderno de estudio de papel crema con separadores de colores, en el bolsillo
+   PICTURE la libreta de progreso del inicio: 20 casilleros pintados según cómo va cada pregunta
+   COLOUR crema, tinta marrón oscura, verde salvia dominante, arena de apoyo, terracota para reforzar
+   TYPE Literata para títulos + Inter para leer
+   LAYOUT celular primero: barra superior con volver, contenido en una columna, barra inferior fija de 5 accesos; en pantallas anchas, columna de 760px centrada */
+:root{color-scheme:light dark;--bg:light-dark(#f6f0e4,#1c1a16);--card:light-dark(#fffcf6,#26231e);--ink:light-dark(#2e2a23,#efe8da);--mut:light-dark(#6e6556,#b5ab99);--line:light-dark(#e4d9c5,#3a352c);--sage:light-dark(#5d7d60,#9dbd9f);--sagebg:light-dark(#dfe9dc,#2c3a2d);--sageink:light-dark(#2f4a33,#cfe3cf);--sand:light-dark(#efe3cc,#3a3226);--sandink:light-dark(#5b4a2c,#ead9b8);--terra:light-dark(#b4623f,#e0906c);--terrabg:light-dark(#f6ddd0,#4a2c20);--terraink:light-dark(#7c3518,#f6cdb8);--sky:light-dark(#e3e6ef,#2b2f3b);--skyink:light-dark(#38405a,#cfd5e8);--x:light-dark(#fbefc4,#45391a);--xink:light-dark(#6a5410,#f1df9e)}
 :root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
-*{box-sizing:border-box;min-width:0;-webkit-tap-highlight-color:transparent}
-html,body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Lexend,system-ui,sans-serif;overflow-x:clip}
-button{font:inherit;color:inherit}
-.app{max-width:560px;margin:0 auto;padding:calc(14px + var(--st)) 16px calc(96px + var(--sb))}
-h1{font-size:22px;line-height:1.15;margin:0;font-weight:800}
-.sub{color:var(--soft);font-size:14px;margin:4px 0 12px}
-.tabs{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:4px;margin-bottom:14px}
-.tabs button{min-height:40px;border:0;border-radius:10px;background:none;font-weight:600;font-size:15px;cursor:pointer}
-.tabs button[aria-selected=true]{background:var(--ink);color:var(--bg)}
-.wheelbox{position:relative;width:min(100%,440px);margin:6px auto 0}
-.wheelbox svg{width:100%;height:auto;display:block}
-#wheel{transform-origin:200px 200px;transition:transform 4.2s cubic-bezier(.12,.75,.16,1)}
-.pointer{position:absolute;left:50%;top:-4px;transform:translateX(-50%);border-left:15px solid transparent;border-right:15px solid transparent;border-top:28px solid var(--ink);z-index:2;filter:drop-shadow(0 2px 2px rgba(0,0,0,.25))}
-.hub{position:absolute;inset:0;margin:auto;width:23%;height:23%;border-radius:50%;background:var(--ink);color:var(--bg);border:0;font-weight:800;font-size:15px;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25)}
-.legend{display:flex;flex-wrap:wrap;gap:6px 14px;font-size:13px;color:var(--soft);margin:12px 0 4px;justify-content:center}
-.legend span::before{content:"";display:inline-block;width:10px;height:10px;border-radius:3px;background:var(--c);margin-right:6px}
-.opt{display:flex;gap:10px;align-items:center;min-height:48px;padding:0 14px;border:1px solid var(--line);border-radius:14px;margin-top:10px;font-size:15px;cursor:pointer;background:var(--card)}
-.opt input{width:22px;height:22px;accent-color:var(--b1);flex:none}
-.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:6px;margin:14px 0 8px;text-align:center}
-.stats div{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:8px 2px;font-size:12px;color:var(--soft)}
-.stats b{display:block;font-size:20px;color:var(--ink)}
-.prog{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
-.chip{min-height:48px;border-radius:12px;border:2px solid var(--line);background:var(--bg);font-weight:600;cursor:pointer}
-.chip[data-s=ok]{background:var(--b3);border-color:var(--b3);color:#fff}
-.chip[data-s=mid]{background:var(--b5);border-color:var(--b5);color:#141821}
-.chip[data-s=no]{background:var(--no);border-color:var(--no);color:#fff}
-.reset{margin-top:12px;width:100%;min-height:44px;border:1px solid var(--line);border-radius:12px;background:none;color:var(--soft);cursor:pointer}
-.list .item{display:flex;gap:12px;align-items:center;width:100%;text-align:left;padding:12px;border:1px solid var(--line);border-radius:14px;background:var(--card);margin-bottom:8px;cursor:pointer;min-height:56px}
-.num{flex:none;width:36px;height:36px;border-radius:10px;display:grid;place-items:center;font-weight:800;color:#fff}
-.item small{display:block;color:var(--soft);font-size:12px}
-.item .st{margin-left:auto;flex:none;font-size:12px;font-weight:600;padding:3px 8px;border-radius:99px;border:1px solid var(--line)}
-.bar{position:fixed;left:0;right:0;bottom:0;padding:10px 16px calc(10px + var(--sb));background:color-mix(in srgb,var(--bg) 92%,transparent);backdrop-filter:blur(8px);border-top:1px solid var(--line);z-index:5}
-.bar button{display:block;width:100%;max-width:528px;margin:0 auto;min-height:56px;border:0;border-radius:16px;background:var(--ink);color:var(--bg);font-weight:800;font-size:18px;cursor:pointer}
-.bar button:disabled{opacity:.6}
-.sheet{position:fixed;inset:0;background:var(--bg);z-index:10;display:flex;flex-direction:column;transform:translateY(100%);transition:transform .28s ease;visibility:hidden}
-.sheet.open{transform:none;visibility:visible}
-.shead{padding:calc(10px + var(--st)) 16px 10px;border-bottom:1px solid var(--line);display:flex;align-items:center;gap:10px}
-.close{flex:none;width:44px;height:44px;border-radius:12px;border:1px solid var(--line);background:var(--card);font-size:22px;line-height:1;cursor:pointer}
-.tag{font-size:13px;font-weight:600;padding:4px 10px;border-radius:999px;color:#fff}
-.timer{margin-left:auto;font-weight:800;font-variant-numeric:tabular-nums;font-size:17px;white-space:nowrap}
-.tbar{height:5px;background:var(--line)}.tbar i{display:block;height:100%;width:100%;background:var(--ink);transition:width 1s linear}
-.sbody{flex:1;overflow-y:auto;-webkit-overflow-scrolling:touch;padding:16px 16px 24px}
-.sbody>*{max-width:560px;margin-left:auto;margin-right:auto}
-.q{font-size:24px;line-height:1.2;font-weight:800;margin:0 0 10px;text-wrap:balance}
-.how{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;font-size:15px;color:var(--soft)}
-.how b{color:var(--ink)}
-.ans h3{font-size:13px;margin:18px auto 6px;color:var(--soft);font-weight:600;letter-spacing:.01em}
-.ans p{margin:0 auto 8px}
-.ans ul{margin:0 auto;padding-left:20px}.ans li{margin-bottom:6px}
-.ans .ej{background:var(--card);border-left:4px solid var(--c);border-radius:8px;padding:10px 12px}
-.ans .note{font-size:13px;color:var(--soft);font-style:italic}
-.sfoot{padding:10px 16px calc(10px + var(--sb));border-top:1px solid var(--line);background:var(--bg)}
-.sfoot>div{display:grid;gap:8px;max-width:560px;margin:0 auto}
-.pri{min-height:54px;border:0;border-radius:14px;background:var(--ink);color:var(--bg);font-weight:800;font-size:17px;cursor:pointer}
-.rate{grid-template-columns:repeat(3,minmax(0,1fr))}
-.rate button{min-height:54px;border-radius:14px;border:0;font-weight:800;font-size:15px;cursor:pointer;color:#fff}
-.r-ok{background:var(--b3)}.r-mid{background:var(--b5);color:#141821!important}.r-no{background:var(--no)}
-button:focus-visible,.opt:focus-within{outline:3px solid var(--b1);outline-offset:2px}
-[hidden]{display:none!important}
-@media(min-width:900px){.app{max-width:980px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 40px;align-content:start}.app>header,.tabs{grid-column:1/-1}.tabs{max-width:420px}}
-@media(prefers-reduced-motion:reduce){#wheel,.sheet,.tbar i{transition:none}}
+html:root[data-ui=light],html:root[data-ui=light] body{color-scheme:light!important}html:root[data-ui=dark],html:root[data-ui=dark] body{color-scheme:dark!important}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:17px/1.6 Inter,system-ui,sans-serif;overflow-x:clip;-webkit-text-size-adjust:100%}
+h1,h2,h3{font-family:Literata,Georgia,serif;letter-spacing:-.01em;line-height:1.2;margin:0}
+a{color:var(--sage)}
+.pad{padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+.col{max-width:760px;margin:0 auto}
+header.bar{position:sticky;top:0;z-index:20;background:var(--bg);border-bottom:1px solid var(--line);padding-top:env(safe-area-inset-top,0px)}
+.barin{display:flex;align-items:center;gap:8px;min-height:56px}
+.barin h1{font-size:18px;flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.ib{all:unset;cursor:pointer;width:44px;height:44px;display:grid;place-items:center;border-radius:12px;color:var(--ink)}
+.ib:hover{background:var(--sand)}
+.ib svg{width:24px;height:24px}
+.ib[hidden]{display:none}
+.chips{display:flex;gap:8px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips a{flex:none;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:999px;padding:8px 14px;font-size:15px;font-weight:600}
+.chips a.on{background:var(--sage);color:#fff;border-color:var(--sage)}
+main{padding-top:18px;padding-bottom:calc(96px + env(safe-area-inset-bottom,0px))}
+nav.bottom{position:fixed;left:0;right:0;bottom:0;z-index:20;background:var(--card);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom,0px)}
+nav.bottom .col{display:grid;grid-template-columns:repeat(5,minmax(0,1fr))}
+nav.bottom a{display:flex;flex-direction:column;align-items:center;gap:2px;padding:8px 2px 9px;text-decoration:none;color:var(--mut);font-size:12.5px;font-weight:600;min-height:60px}
+nav.bottom a svg{width:24px;height:24px}
+nav.bottom a.on{color:var(--sage)}
+.card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px}
+.stack{display:grid;gap:14px}
+.sub{color:var(--mut);font-size:15px}
+.big{font-family:Literata,serif;font-weight:700;font-size:30px;line-height:1}
+.btn{font:600 16px Inter,sans-serif;border:1px solid var(--line);background:var(--card);color:var(--ink);border-radius:14px;padding:12px 16px;cursor:pointer;min-height:48px;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:6px;text-align:center}
+.btn.pri{background:var(--sage);border-color:var(--sage);color:#fff}
+.btn.sg{background:var(--sagebg);color:var(--sageink);border-color:transparent}
+.btn.tr{background:var(--terrabg);color:var(--terraink);border-color:transparent}
+.btn.sd{background:var(--sand);color:var(--sandink);border-color:transparent}
+.btn.sk{background:var(--sky);color:var(--skyink);border-color:transparent}
+.btn.sel{outline:3px solid var(--ink);outline-offset:1px}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btn.w{width:100%}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.g2{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.tag{display:inline-block;font-size:13px;font-weight:600;border-radius:7px;padding:1px 8px;vertical-align:1px;line-height:1.5}
+.tag.x{background:var(--x);color:var(--xink)}
+.tag.s{background:var(--sagebg);color:var(--sageink)}
+.tag.t{background:var(--terrabg);color:var(--terraink)}
+.tag.d{background:var(--sand);color:var(--sandink)}
+.tag.k{background:var(--sky);color:var(--skyink)}
+.prog{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.prog i{display:block;height:100%;background:var(--sage);border-radius:6px}
+.libreta{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+.libreta a{aspect-ratio:1;display:grid;place-items:center;border-radius:10px;text-decoration:none;font:700 17px Literata,serif;color:var(--ink);background:var(--bg);border:1px solid var(--line)}
+.s1{background:var(--sky)!important;color:var(--skyink)!important}.s2{background:var(--sagebg)!important;color:var(--sageink)!important}.s3{background:var(--terrabg)!important;color:var(--terraink)!important}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:13.5px;color:var(--mut);margin-top:10px}
+.legend i{display:inline-block;width:11px;height:11px;border-radius:3px;margin-right:5px;vertical-align:-1px;border:1px solid var(--line)}
+.qitem{display:flex;gap:12px;align-items:flex-start;text-decoration:none;color:var(--ink);background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px}
+.qitem .n{flex:none;width:40px;height:40px;border-radius:12px;display:grid;place-items:center;font:700 18px Literata,serif;background:var(--bg);border:1px solid var(--line)}
+.qitem b{display:block;font-size:16.5px;line-height:1.35}
+details.sec{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-bottom:10px;overflow:hidden}
+details.sec>summary{list-style:none;cursor:pointer;padding:15px 16px;font-weight:700;font-size:17px;display:flex;gap:10px;align-items:center;min-height:56px}
+details.sec>summary::-webkit-details-marker{display:none}
+details.sec>summary::after{content:"";margin-left:auto;width:10px;height:10px;border-right:2px solid var(--mut);border-bottom:2px solid var(--mut);transform:rotate(45deg);transition:transform .2s;flex:none}
+details.sec[open]>summary::after{transform:rotate(-135deg)}
+details.sec>summary .k{flex:none;width:28px;height:28px;border-radius:8px;display:grid;place-items:center;background:var(--sagebg);color:var(--sageink);font-size:14px}
+.secb{padding:0 16px 16px}
+.secb p{margin:0 0 12px}
+dl{margin:0;display:grid;gap:12px}dt{font-weight:700}dd{margin:2px 0 0}
+ul.cl{margin:0;padding-left:20px;display:grid;gap:7px}
+details.mini{border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin-bottom:8px;background:var(--bg)}
+details.mini summary{cursor:pointer;font-weight:600}
+.kw{display:flex;flex-wrap:wrap;gap:6px}
+.kw span{background:var(--sand);color:var(--sandink);border-radius:999px;padding:4px 11px;font-size:14.5px}
+.status{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.status .btn{min-height:44px;font-size:15px;padding:8px}
+.consigna{background:var(--sand);color:var(--sandink);border-radius:14px;padding:14px 16px;margin:0}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:16px;margin-bottom:12px}
+.qa .qq{font-weight:600;font-size:17px;margin:8px 0 10px}
+textarea,input[type=text],input[type=search],select{width:100%;font:17px/1.5 Inter,sans-serif;color:var(--ink);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px}
+textarea{min-height:120px;resize:vertical}
+textarea:focus,input:focus,select:focus{outline:2px solid var(--sage);border-color:transparent}
+.model{background:var(--sagebg);color:var(--sageink);border-radius:12px;padding:14px;margin-top:10px}
+.model p{margin:0 0 10px}.model p:last-child{margin:0}
+.bad{background:var(--terrabg);color:var(--terraink);border-radius:12px;padding:14px;margin-top:10px}
+.fc{all:unset;box-sizing:border-box;display:flex;flex-direction:column;justify-content:center;gap:12px;width:100%;min-height:min(56svh,420px);border-radius:22px;padding:44px 22px 40px;cursor:pointer;background:var(--card);border:1px solid var(--line);position:relative;perspective:900px}
+.fc.back{background:var(--sagebg);color:var(--sageink);border-color:transparent}
+.fc .meta{position:absolute;top:14px;left:18px;right:18px;display:flex;justify-content:space-between;gap:8px;font-size:13.5px;font-weight:600;color:var(--mut)}
+.fc.back .meta{color:inherit;opacity:.8}
+.fc .front{font-family:Literata,serif;font-weight:700;font-size:clamp(22px,6vw,28px);line-height:1.25}
+.fc .ans{font-size:18.5px;line-height:1.55}
+.fc .k{font-size:15px;font-weight:600;opacity:.85}
+.fc .hint{position:absolute;bottom:12px;left:18px;font-size:13.5px;color:var(--mut)}
+.fc.flip{animation:flip .35s ease}
+@keyframes flip{0%{transform:rotateY(90deg)}100%{transform:rotateY(0)}}
+.steps{display:flex;gap:4px;margin:4px 0 16px}
+.steps button{all:unset;flex:1;height:8px;border-radius:4px;background:var(--line);cursor:pointer}
+.steps button.done{background:var(--sagebg)}.steps button.cur{background:var(--sage)}
+.steps button:disabled{cursor:default}
+.opt{all:unset;box-sizing:border-box;display:block;width:100%;background:var(--card);border:1px solid var(--line);border-radius:14px;padding:13px 15px;cursor:pointer;margin-bottom:8px;font-size:16px;line-height:1.45}
+.opt.ok{background:var(--sagebg);color:var(--sageink);border-color:var(--sage)}
+.opt.no{background:var(--terrabg);color:var(--terraink);border-color:var(--terra)}
+.empty{color:var(--mut);font-style:italic}
+.hl{background:var(--x);color:var(--xink);border-radius:3px}
+.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(84px + env(safe-area-inset-bottom,0px));background:var(--ink);color:var(--bg);padding:10px 16px;border-radius:12px;font-size:15px;z-index:30}
+@media(min-width:700px){.libreta{grid-template-columns:repeat(10,minmax(0,1fr))}.status{grid-template-columns:repeat(4,minmax(0,1fr))}main{padding-top:26px}}
+@media(prefers-reduced-motion:reduce){.fc.flip{animation:none}details.sec>summary::after{transition:none}}
 </style>
-</head>
-<body>
-<main class="app">
-  <header><h1>Ruleta · Psicología del Lenguaje</h1><p class="sub">Girá, respondé en voz alta y compará con la respuesta completa.</p></header>
-  <div class="tabs" role="tablist"><button role="tab" aria-selected="true" id="tRul" type="button">Ruleta</button><button role="tab" aria-selected="false" id="tList" type="button">Las 20 preguntas</button></div>
-  <section id="vRul">
-    <div class="wheelbox">
-      <div class="pointer" aria-hidden="true"></div>
-      <svg viewBox="0 0 400 400" role="img" aria-label="Ruleta con los 20 casilleros"><g id="wheel"></g></svg>
-      <button class="hub" id="hub" type="button" aria-label="Girar">Girar</button>
-    </div>
-    <div class="legend" id="legend"></div>
-  </section>
-  <section id="vProg">
-    <label class="opt"><input type="checkbox" id="onlyHard"> Saltear las que ya sé</label>
-    <div class="stats" id="stats"></div>
-    <div class="prog" id="prog"></div>
-    <button class="reset" id="reset" type="button">Reiniciar mis marcas</button>
-  </section>
-  <section id="vList" class="list" hidden></section>
-</main>
-<div class="bar" id="bar"><button id="spin" type="button">Girar la ruleta</button></div>
 
-<div class="sheet" id="sheet" role="dialog" aria-modal="true" aria-labelledby="sq">
-  <div class="shead"><button class="close" id="close" type="button" aria-label="Cerrar">×</button><span class="tag" id="stag"></span><span class="timer" id="time">2:00</span></div>
-  <div class="tbar"><i id="tbarI"></i></div>
-  <div class="sbody" id="sbody"></div>
-  <div class="sfoot" id="sfoot"></div>
-</div>
+<header class="bar pad"><div class="col">
+  <div class="barin">
+    <button class="ib" id="back" aria-label="Volver" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M15 18l-6-6 6-6"/></svg></button>
+    <h1 id="ttl">Mi preparación para el final</h1>
+    <button class="ib" id="thm" aria-label="Cambiar tema" title="Tema"></button>
+    <a class="ib" href="#buscar" aria-label="Buscar"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></a>
+  </div>
+  <div class="chips" id="chips">
+    <a href="#recorridos">Recorridos</a><a href="#oral">Examen oral</a><a href="#repaso">Repaso general</a><a href="#glosario">Glosario</a><a href="#autores">Autores</a><a href="#buscar">Buscar</a>
+  </div>
+</div></header>
+<main class="pad"><div class="col" id="view"></div></main>
+<nav class="bottom"><div class="col" id="bnav">
+  <a href="#inicio" data-v="inicio"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M4 11l8-7 8 7v9h-5v-6H9v6H4z"/></svg>Inicio</a>
+  <a href="#preguntas" data-v="preguntas"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6h11M9 12h11M9 18h11M4 6h.01M4 12h.01M4 18h.01"/></svg>Preguntas</a>
+  <a href="#flashcards" data-v="flashcards"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><rect x="3" y="6" width="14" height="14" rx="2"/><path d="M7 3h12a2 2 0 012 2v12"/></svg>Flashcards</a>
+  <a href="#practica" data-v="practica"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 11l3 3 8-8"/><path d="M20 12v7a2 2 0 01-2 2H6a2 2 0 01-2-2V5a2 2 0 012-2h9"/></svg>Práctica</a>
+  <a href="#progreso" data-v="progreso"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Mi progreso</a>
+</div></nav>
 
+<script src="data1.js"></script>
+<script src="data2.js"></script>
+<script src="data3.js"></script>
 <script>
 {
-const BL=[["Bloque 1 · El lenguaje","--b1"],["Bloque 2 · Teorías","--b2"],["Bloque 3 · Desarrollo","--b3"],["Bloque 4 · Azcoaga","--b4"],["Bloque 5 · Lectoescritura y cerebro","--b5"]];
-/* n, bloque, pregunta, respuesta, desarrollo[], ejemplo, relacionar, nota */
-const Q=[
-{n:1,b:0,q:"¿Qué es la Psicolingüística?",r:"Es un área interdisciplinaria entre la lingüística y la psicología que estudia la relación entre el conocimiento lingüístico y los procesos mentales que intervienen en su adquisición y uso. Articula aportes de la lingüística, la psicología, las ciencias cognitivas, las ciencias de la comunicación y las neurociencias. Su objeto es el ser humano que usa el lenguaje: sus procesos cognitivos, su conducta, su interacción con otros y sus bases neurológicas.",d:["Adquisición: cómo desarrollamos desde la infancia la capacidad de hablar y comprender la lengua materna.","Comprensión: cómo decodificamos y damos sentido a lo que escuchamos o leemos.","Producción: cómo transformamos ideas e intenciones en palabras y enunciados.","Importancia para la Psicopedagogía: conocer el desarrollo típico, detectar a tiempo las desviaciones y comprender la base lingüística de la lectura, la escritura y los aprendizajes escolares."],e:"Un niño de 3 años dice \"yo sabo\". No es un error al azar ni un déficit: está aplicando una regla gramatical.",rel:"2 (niveles del lenguaje), 6 (Chomsky y la creatividad lingüística)."},
-{n:2,b:0,q:"¿Qué entendemos por lenguaje?",r:"Es un sistema de signos, reglas y representaciones que permite construir y comunicar significados. Puede expresarse con palabras, señas o gestos y siempre se produce en un contexto. Portellano lo define como un sistema de comunicación simbólico que se manifiesta en las lenguas.",d:["Comunicación: intercambio de información con intención. Es más amplia y anterior al lenguaje: el bebé se comunica con la mirada, el llanto y los gestos antes de hablar.","Habla: ejecución oral y motora del lenguaje (articulación, voz). Puede alterarse el habla con el lenguaje conservado, como en la disartria.","Fonético: articulación de los sonidos. Base: corteza motora.","Fonológico: sonidos de la lengua y sus reglas (24 fonemas en español). Base: lóbulo temporal, sistema límbico y Broca.","Morfológico: estructura interna de la palabra (gato / gat-a / gat-os).","Sintáctico: orden de las palabras en la oración (quién hace qué a quién). Base: área prefrontal.","Semántico: significado de palabras y enunciados. Base: zonas temporo-parietales, límbicas y prefrontales.","Pragmático: uso según contexto, intención e interlocutor. Base: actividad global parietal, límbica y subcortical.","Todos los niveles funcionan a la vez, como un sistema articulado (bases cerebrales según Ortiz Alonso)."],e:"\"¿Tenés hora?\". La fonología distingue los sonidos, la sintaxis arma la pregunta, la semántica refiere a la hora y la pragmática dice que es un pedido de información, no una pregunta sobre si tenés reloj.",rel:"8 (Genie: no todos los niveles se desarrollan igual), 9 (alteraciones)."},
-{n:3,b:0,q:"¿Qué condiciones son necesarias para el desarrollo del lenguaje?",r:"El lenguaje surge de la interacción entre condiciones biológicas y experiencia sociocultural. Nacemos con un sistema nervioso preparado para procesar el lenguaje, y la experiencia con una lengua y con otros lo especializa progresivamente.",d:["Biológicas: sistema nervioso indemne, audición, aparato fonoarticulatorio, maduración neurológica.","Cognitivas: función simbólica, atención, memoria, percepción, intención comunicativa.","Socioafectivas: vínculo con un adulto disponible que mire, hable, interprete y responda.","Los primeros años son clave: protoconversaciones, atención conjunta y juego dan los estímulos que el cerebro está especialmente preparado para procesar (períodos sensibles)."],e:"Dos bebés con la misma audición y el mismo cerebro: uno tiene adultos que le hablan, nombran objetos y responden a sus balbuceos; el otro pasa el día frente a una pantalla. El primero tendrá más vocabulario e intención comunicativa: la biología es necesaria, pero no suficiente.",rel:"8 (qué condiciones faltaron en Genie), 10 (protoconversaciones y atención conjunta)."},
-{n:4,b:1,q:"¿Qué puntos importantes propone Jean Piaget?",r:"Perspectiva constructivista. El lenguaje se construye en relación con las estructuras cognitivas: el pensamiento precede al lenguaje, que es una manifestación del desarrollo intelectual y no su causa.",d:["Función simbólica (fin del período sensoriomotor, unos 18–24 meses): capacidad de representar objetos y hechos ausentes mediante símbolos. Aparece junto con la imitación diferida, el juego simbólico, la imagen mental y el lenguaje.","Niño: sujeto activo y explorador que construye su conocimiento al actuar sobre los objetos.","Ambiente: facilitador; da objetos para interactuar, pero no puede alterar ni acelerar las etapas.","Lenguaje egocéntrico: el niño habla en voz alta sin dirigirse a nadie ni adaptarse al oyente. Para Piaget es signo de inmadurez cognitiva que desaparece al socializarse el pensamiento.","Conceptos clave: construcción, representación, función simbólica, lenguaje egocéntrico."],e:"Una nena de 2 años usa una caja como autito y dice \"brum\": representa algo que no está (función simbólica), y la palabra se apoya en esa capacidad.",rel:"5 (Vigotsky interpreta distinto el lenguaje egocéntrico)."},
-{n:5,b:1,q:"¿Qué puntos importantes propone Lev Vigotsky?",r:"El lenguaje tiene origen social. El niño lo adquiere al intercambiar signos con adultos y pares más competentes, y después lo internaliza como herramienta del pensamiento.",d:["Pensamiento y lenguaje: tienen raíces distintas y luego se cruzan; el lenguaje pasa a organizar el pensamiento y la conducta (autorregulación).","Recorrido: lenguaje social → habla egocéntrica → lenguaje interior. A diferencia de Piaget, el habla egocéntrica es un paso clave: el niño se habla para guiarse.","Lenguaje interior: condensado, fragmentado y orientado a la acción. Sirve para organizar información, anticipar acciones, revisar ideas, regular la conducta y resolver situaciones. Nace del diálogo con otros y vuelve a él.","Zona de Desarrollo Próximo (ZDP): distancia entre lo que el niño hace solo y lo que logra con ayuda de alguien más competente. Lo que hoy hace con ayuda, mañana lo hará solo.","Conceptos clave: signos, mediación, internalización, interacción social."],e:"Armando un rompecabezas, el nene dice en voz alta \"esta va arriba… no, esta no\": se da instrucciones. De adulto lo hará en silencio (\"primero hago esto, después aquello\").",rel:"4 (Piaget), 7 (andamiaje de Bruner), 12 (el lenguaje como mediador en Azcoaga)."},
-{n:6,b:1,q:"¿Qué puntos importantes propone Noam Chomsky?",r:"Perspectiva innatista. El ser humano nace con una predisposición biológica específica para el lenguaje; el niño lo trae \"puesto\": no lo construye, lo despliega.",d:["Gramática Universal (GU): principios comunes a todas las lenguas, con parámetros que cada lengua fija de modo distinto.","Dispositivo de Adquisición del Lenguaje (LAD): mecanismo innato que analiza el habla que el niño escucha, descubre sus reglas y fija los parámetros de su lengua.","Pobreza del estímulo: el habla que escucha el niño es incompleta y tiene errores, pero igual construye una gramática completa en pocos años. Solo se explica por una capacidad innata.","Creatividad lingüística: el niño no imita; comprende y produce oraciones que nunca oyó.","Ambiente: \"disparador\" que activa la capacidad, pero no configura la estructura.","Lenguaje: estructura cognitiva autónoma que antecede y acelera otras funciones (percepción, memoria, pensamiento)."],e:"\"Yo sabo\" o \"no cabo\" no lo dice ningún adulto, así que no es imitación: el niño generaliza una regla.",rel:"7 (Bruner suma el LASS al LAD), 8 (Genie pone a prueba el innatismo)."},
-{n:7,b:1,q:"¿Qué puntos importantes propone Jerome Bruner?",r:"El niño aprende a hablar con otros, dentro de situaciones de interacción compartida. Bruner complementa el LAD de Chomsky con un apoyo externo.",d:["LASS (Sistema de Apoyo a la Adquisición del Lenguaje): conjunto de ayudas que ofrece el entorno, sobre todo el adulto, para que el niño adquiera el lenguaje.","Formatos de interacción: rutinas repetidas y previsibles (comer, bañarse, jugar al \"cucú\", mirar libros) con roles y turnos. Al ser predecibles, el niño puede anticipar y participar.","Andamiaje: el adulto ajusta su ayuda al nivel del niño y la retira a medida que gana autonomía.","Niño: activo; interpreta situaciones, descubre significados y usa formas cada vez más complejas.","El lenguaje organiza la experiencia, representa la realidad y construye significados dentro de una cultura."],e:"Mirando un libro, la mamá señala y dice \"¿qué es eso? ¡Un perro!\". Con el tiempo el nene señala y dice \"pe\"; después ella pregunta y él responde \"perro\" solo. La ayuda se fue retirando: eso es andamiaje dentro de un formato.",rel:"5 (ZDP), 6 (LAD + LASS)."},
-{n:8,b:2,q:"¿Qué son los períodos críticos? (caso Genie)",r:"El período crítico es un momento del desarrollo en que el organismo tiene mayor sensibilidad a ciertos estímulos necesarios para una habilidad. Lenneberg (1967) propuso uno para el lenguaje, hasta la pubertad. El período sensible es una versión menos rígida: la sensibilidad disminuye, pero no desaparece (\"período sensible ≠ fecha de vencimiento\"), gracias a la plasticidad cerebral.",d:["Caso Genie: en noviembre de 1970, en Los Ángeles, se encontró a una niña de 13 años que su padre había encerrado desde los 20 meses, atada a una silla, casi sin contacto humano y castigada si hacía ruido. No hablaba.","Logró (habilidades conceptuales): vocabulario, formas de comunicación, nuevos aprendizajes. Semántica y pragmática dependen del nivel cognitivo y no tienen período crítico.","No logró (habilidades computacionales): organización gramatical, morfosintaxis, estructuras complejas. Morfosintaxis y fonología tienen limitante temporal.","Conclusiones: el lenguaje no es una capacidad única ni indivisible. No hay una sola causa: se combinaron falta de estímulo lingüístico, privación afectiva, maltrato y desnutrición. Una sola teoría no alcanza para explicar el caso."],e:"Genie decía frases como \"Applesauce buy store\" (\"compota comprar tienda\"): tiene palabras con significado, pero no gramática.",rel:"3 (condiciones), 4 a 7 (qué apoya o cuestiona cada teoría)."},
-{n:9,b:2,q:"¿Qué son los signos de alarma?",r:"Las banderas rojas son indicadores observables que señalan la posibilidad de una dificultad y orientan la mirada del profesional, la familia o el docente. No son un diagnóstico: valen en conjunto y en contexto, e invitan a observar más, evaluar y derivar si persisten.",d:["Desde 18 meses: no señala para pedir o mostrar; no comparte la atención; poco contacto visual; no responde a su nombre; no comprende órdenes simples sin gestos; poco balbuceo o pocas palabras; no imita; pierde habilidades ya adquiridas; no reacciona al \"no\".","Desde 30 meses: no combina palabras; habla ininteligible para extraños; no sigue órdenes de dos pasos; ecolalias; inversión pronominal; juego solitario; conducta desorganizada.","Desde 48 meses: no arma relatos simples ni frases complejas; dificultad para evocar palabras; confunde qué, quién, dónde, cuándo y por qué; no comprende bromas; prosodia plana; poca participación en conversaciones.","Importancia: en los primeros años el cerebro es más plástico; detectar temprano permite intervenir a tiempo y orientar a la familia.","Separar lo que el caso dice, lo que observamos y lo que podemos preguntarnos."],e:"\"Un niño de 2 años no habla\" no alcanza para decidir. Si comprende consignas, señala y juega con otros, puede ser un hablante tardío. Si además no mira a los ojos, no señala ni responde a su nombre, se suman banderas rojas y corresponde derivar.",rel:"10 (desarrollo típico), 20 (niveles de comprensión)."},
-{n:10,b:2,q:"¿Cuáles son las fases y niveles del lenguaje?",r:"El desarrollo es gradual, continuo e individual, y la comunicación precede al lenguaje verbal. Las edades son orientativas.",d:["0–6 meses (prelenguaje): llanto diferenciado, contacto visual, protoconversaciones (turnos adulto–bebé); arrullos y gorjeos (2–4 meses).","6–12 meses (prelenguaje): balbuceo canónico (\"bababa\"); atención conjunta (niño + adulto + objeto); gestos protoimperativos (\"quiero eso\") y protodeclarativos (\"mirá eso\"); jerga con entonación.","12–18 meses (primer lenguaje): primeras palabras; holofrase: una palabra vale por una oración.","18–24 meses: combinación de dos palabras (\"mamá agua\", \"nene pelota\"): inicio de la gramática.","2–3 años: frases simples, explosión del vocabulario, sobregeneralizaciones (\"yo sabo\").","3–5 años (lenguaje): se complejizan la fonología, el léxico-semántica, la morfosintaxis (conectores, concordancia) y la pragmática y el discurso (narrar, conversar con turnos)."],e:"\"¡Agua!\" a los 14 meses puede significar \"quiero agua\", \"hay agua\" o \"se cayó el agua\", según el gesto y la entonación. A los 20 meses, \"mamá agua\" ya relaciona agente y objeto.",rel:"3 (condiciones), 9 (banderas rojas por edad), 7 (formatos de Bruner)."},
-{n:11,b:2,q:"¿Cuál es la diferencia entre precursor y predictor?",r:"El precursor es una habilidad temprana que prepara y forma parte del camino hacia una habilidad posterior. El predictor es una habilidad que, medida antes, permite anticipar estadísticamente el desempeño futuro: no explica cómo se construye la habilidad, sino qué probabilidad hay de que vaya bien o mal.",d:["Precursores del lenguaje oral: atención conjunta, señalamiento, turnos, balbuceo, imitación.","Predictores de la lectura: conciencia fonológica (el principal), denominación rápida, conocimiento de letras, vocabulario.","La conciencia fonológica es a la vez precursor y predictor: leer exige relacionar letras con sonidos."],e:"Un nene de 5 años que nota que \"sol\" y \"sal\" empiezan igual y separa \"ma-ri-po-sa\" en sílabas probablemente aprenda a leer con más facilidad (valor predictivo). Su atención conjunta a los 10 meses fue un precursor del habla.",rel:"15 (conciencia fonológica), 19 (Dehaene).",nota:"No estaba en el material enviado: confirmalo con tus apuntes."},
-{n:12,b:3,q:"¿Cuál es la relación entre aprendizaje y lenguaje?",r:"Para Azcoaga, el lenguaje es una función cerebral superior que se aprende (aprendizaje fisiológico) y que después se vuelve mediador de casi todos los aprendizajes.",d:["Regula la conducta: las instrucciones del adulto, la maestra o los compañeros refuerzan o frenan comportamientos.","Organiza el pensamiento: \"del lenguaje al pensamiento verbal\"; el lenguaje interior permite planificar y razonar (en línea con Vigotsky).","Media la realidad en la escuela: transmite el conocimiento de forma abstracta y generalizada, sin repetir la experiencia sensorial. Eso lo hace posible, pero puede volverlo \"árido y formal\": conviene sumar experiencias sensoperceptivas.","Segundo sistema de señales (Pavlov): el primero son los estímulos directos (luces, sonidos, dolor), compartidos con los animales. El segundo es la palabra, que reemplaza y abstrae la realidad: permite generalizar, pensar en abstracto y representar el pasado y el futuro.","Mediador pedagógico (el ensayo y error no alcanza): transmisión (experiencias que el alumno nunca vivirá: historia, álgebra), reforzador (las consignas refuerzan o inhiben y moldean los estereotipos) y salto (puente entre la maduración neurológica y la asimilación cultural)."],e:"Nadie puede vivir la Edad Media; se aprende con el relato del docente y los textos. Si además ve imágenes de castillos o toca objetos de la época, la palabra se llena de significado.",rel:"5 (lenguaje interior), 13 (aprendizaje fisiológico)."},
-{n:13,b:3,q:"¿Qué diferencia hay entre aprendizaje fisiológico y pedagógico?",r:"El aprendizaje es un proceso por el que la experiencia produce modificaciones relativamente estables en la conducta, a partir de la interacción entre las condiciones biológicas, la propia experiencia y la experiencia social. El fisiológico es el aprendizaje espontáneo e \"inadvertido\" de las funciones cerebrales superiores (gnosias, praxias y lenguaje). El pedagógico es sistemático e intencional (lectura, escritura, cálculo), en contextos de enseñanza, y se apoya en el fisiológico: hay continuidad entre ambos.",d:["Fisiológico: en la vida cotidiana, en los primeros años, por los estímulos del ambiente, los sentidos, la emoción y la actividad motora. Otros lo llaman \"adquisición\" o \"desarrollo\"; Azcoaga insiste en que es aprendizaje.","Pedagógico: apropiación de contenidos culturales sistematizados; requiere condiciones pedagógicas y didácticas.","Por qué el fisiológico es la base: en la escuela se necesita maduración neurológica, pensamiento que pasa del preoperatorio al operatorio y funciones superiores ya aprendidas.","Tres niveles: DBA (base) → Actividad Nerviosa Superior → estereotipos dinámicos (gnosias y praxias).","ANS: excitación e inhibición (la inhibición es un freno activo: diferenciar \"P\" de \"B\"); irradiación y concentración (de respuesta difusa a precisa con práctica); trabajo analítico-sintético de los analizadores; reflejos condicionados.","Estereotipos dinámicos: huellas que, con repetición, se vuelven estables, automáticas y de bajo costo; sistemáticos, económicos y flexibles.","Gnosias: reconocer e interpretar información (fonemas, formas, texturas, esquema corporal). Praxias: secuencias de movimientos aprendidos para un fin (agarrar el lápiz, usar la tijera, trazar una letra, articular)."],e:"Para aprender a escribir en 1.º grado, el niño necesita haber aprendido antes a discriminar formas (gnosias visuales), coordinar la mano (praxias) y hablar su lengua.",rel:"14 (DBA), 16 y 17 (praxias en la escritura)."},
-{n:14,b:3,q:"¿Qué son los Dispositivos Básicos del Aprendizaje (DBA)?",r:"Son condiciones neurofisiológicas innatas e indispensables para cualquier aprendizaje. Forman el primer nivel del sistema nervioso, son compartidas con los animales superiores y garantizan que el cerebro pueda recibir, filtrar y fijar la información. Si están por debajo de lo necesario, el aprendizaje no ocurre.",d:["Motivación: estado de excitabilidad óptima que hace posible, e incluso necesario, el aprendizaje; orienta la conducta.","Atención: depende de la sustancia reticular activadora, que eleva el \"tono\" de la corteza. Fásica: breve y brusca (reflejo de orientación). Tónica: sostenida. Ambas se influyen.","Habituación: \"aprendizaje negativo\". Ante un estímulo repetido y monótono la respuesta disminuye hasta desaparecer; filtra lo irrelevante.","Memoria: reciente y remota; fija las huellas hasta volverlas hábitos. Sin memoria reciente no hay aprendizaje.","Sensopercepción: registro sensorial que, analizado y sintetizado repetidamente por la corteza, se convierte en gnosia.","En lectura y escritura: atención sostenida a las letras, motivación, memoria para la correspondencia letra-sonido, sensopercepción para discriminar \"b/d\" o \"p/b\" y habituación a los ruidos del aula. Si un DBA falla (sueño, fatiga, baja motivación, ruido), el aprendizaje pedagógico se frena."],e:"La maestra da una palmada (atención fásica) para recuperar la atención sostenida; el ventilador deja de molestar (habituación). En el video del gorila, muchos no lo ven: estar expuesto a un estímulo no es procesarlo.",rel:"13 (tres niveles), 19 (los 4 pilares de Dehaene)."},
-{n:15,b:4,q:"¿Qué es la conciencia fonológica?",r:"Es la capacidad metalingüística de reflexionar sobre los sonidos del habla y manipularlos, separada del significado: saber que las palabras están hechas de unidades más chicas. Es clave en un sistema alfabético porque leer y escribir exige relacionar fonemas con letras. Dehaene muestra que la relación es recíproca: favorece la lectura y aprender a leer la aumenta (crece la respuesta del planum temporale izquierdo).",d:["Léxica: segmentar oraciones en palabras. Actividad: contar las palabras de \"el perro corre\" con fichas.","Silábica: segmentar y contar sílabas. Actividad: palmear \"ca-mi-se-ta\".","Intrasilábica: inicio y rima. Actividad: rimas y canciones; ¿qué rima con \"gato\"?","Fonémica (la más difícil y la más relacionada con la lectura): aislar, contar, sumar u omitir fonemas. Actividad: ¿qué queda si a \"sol\" le saco la /s/? ¿Qué palabra forman /p/ /a/ /n/?"],e:"\"Vamos a aplaudir ca-mi-se-ta: ¿cuántas palmadas?\" (silábica). \"¿Qué palabra se forma con /p/ /a/ /n/?\" (fonémica).",rel:"11 (predictor), 18 (ruta fonológica), 19 (Dehaene).",nota:"Los niveles no estaban en el material enviado: confirmalos con tus apuntes."},
-{n:16,b:4,q:"¿A qué nos referimos con escritura?",r:"La escritura es un proceso complejo que traduce el lenguaje a signos gráficos. Integra habilidades cognitivas (atención, memoria, planificación), lingüísticas (fonología, léxico, sintaxis) y motoras (control fino de la mano). Portellano la evalúa en tres modalidades: grafomotriz (copia), audiognósica (dictado) y gnosomotriz (composición).",d:["Procesos de producción: planificación (qué decir y para quién) → construcción sintáctica → procesos léxicos (ruta fonológica por conversión fonema-grafema, o ruta léxica por ortografía guardada) → procesos motores (elegir tipo de letra y trazar).","Acto de escribir según Ortiz Alonso (letra e): 1) evocar la imagen auditiva y motriz del fonema; 2) transformarla en la imagen óptica del grafema; 3) generar la imagen motriz de mano y dedos; 4) percibir el espacio de la hoja; 5) trazar guiado por vista, tacto y propiocepción, comparando con el modelo mental y corrigiendo.","Habilidades perceptivo-motoras y praxias: percepción visual y espacial, lateralidad, coordinación ojo-mano y praxias finas (aprendizaje fisiológico). Si fallan: letra ilegible, lentitud, mala organización en la hoja, inversiones.","Agrafía profunda: escribe palabras conocidas pero no pseudopalabras (falla la conversión fonema-grafema). Agrafía superficial: escribe fonéticamente pero falla en palabras que se escriben distinto de como suenan (falla la ruta léxica)."],e:"Un niño sabe qué contar del cumpleaños y cómo se escribe \"torta\", pero su letra es ilegible y se sale del renglón: falla la praxia, no el lenguaje.",rel:"13 (praxias), 17 (cerebro y escritura)."},
-{n:17,b:4,q:"¿Cuáles son las bases neuroanatómicas de la escritura?",r:"Escribir requiere un sistema funcional complejo: regiones que trabajan coordinadas y se conectan por vías de sustancia blanca. Ortiz Alonso agrupa tres grandes estructuras que funcionan a la vez: codificación lingüística, acto motor y análisis espacial e integración visomotriz.",d:["Área prefrontal: motivación, iniciativa y estrategias para comunicarse por escrito.","Área de Wernicke: da significado (análisis fonológico y semántico).","Circunvolución supramarginal (40): centro de integración simbólica de la escritura; paso del fonema al grafema.","Circunvolución angular / centro de Dejerine (39) y áreas 18-19: imagen óptica de los grafemas; integra lo visual y lo auditivo; analiza el espacio escritural.","Área de Broca (44-45): programas motores del lenguaje oral y escrito.","Centro de Exner (2.ª circunvolución frontal, área 6): melodías cinéticas de la mano y los dedos; recibe su retroalimentación.","Centro de Luria superior (área 40): praxias manudigitales.","Corteza motora primaria (4): inicia los movimientos de la escritura.","Vía piramidal: ejecución directa (tracto córtico-espinal hasta el plexo braquial). Vía extrapiramidal, ganglios basales y cerebelo: regulan, estabilizan y dan precisión y fluidez (circuito córtico-estriado-tálamo-cortical).","Hemisferio derecho: encuadre visoespacial para leer y escribir.","Por qué coordinado: al dictado hay que oír (temporal), comprender (Wernicke), convertir sonido en letra (supramarginal y angular), planificar (frontal) y ejecutar con fluidez (cerebelo y ganglios basales). Si falla un nodo, falla el sistema."],e:"Una lesión del centro de Exner produce agrafía pura: torpeza con el lápiz, imposibilidad de trazar letras y grafemas deformados, aunque la persona hable y lea bien. Una lesión de la circunvolución angular altera la lectura y la escritura porque no se puede pasar de lo auditivo a lo visual.",rel:"16 (procesos), 19 (lectura)."},
-{n:18,b:4,q:"¿A qué nos referimos con lectura?",r:"Leer es reconocer palabras escritas (decodificar) y comprender su significado. Para Dehaene es una adquisición cultural que requiere enseñanza: pasa de una decodificación lenta y esforzada a un reconocimiento automático, que libera recursos para comprender. Para Ortiz Alonso, el centro de Dejerine (área 39) analiza los grafemas y los conecta con Wernicke y Broca: del código visual al fonológico y luego al significado.",d:["Ruta fonológica (subléxica): convierte cada grafema en su fonema y arma la palabra; lenta. Sirve para palabras nuevas y pseudopalabras (\"tafo\"); típica del lector principiante.","Ruta léxica (visual u ortográfica): reconoce la palabra entera porque está guardada; rápida. Sirve para palabras irregulares o extranjeras (\"show\"); lector experto.","Frith, etapa logográfica: reconoce palabras como dibujos, por rasgos visuales y contexto, sin decodificar.","Frith, etapa alfabética: aplica la correspondencia grafema-fonema (ruta fonológica).","Frith, etapa ortográfica: reconoce automáticamente palabras completas (ruta léxica)."],e:"A los 4 años \"lee\" Coca-Cola por el logo, pero no la reconoce en otra letra (logográfica). En 1.º grado lee \"m-e-s-a… ¡mesa!\" (alfabética). En 3.º la lee de un vistazo (ortográfica).",rel:"15 (conciencia fonológica), 19 (VWFA).",nota:"Las rutas y Frith no estaban en el material enviado: confirmalos con tus apuntes."},
-{n:19,b:4,q:"¿Cuáles son las bases neuroanatómicas de la lectura? (Dehaene)",r:"Stanislas Dehaene muestra que aprender a leer cambia el cerebro.",d:["Plasticidad: aprender fortalece algunas sinapsis, elimina otras y reorganiza las redes. El caso de Nico, que con \"medio cerebro\" desarrolló talento artístico, lo ilustra.","No hay tabla rasa: el bebé nace con un cerebro organizado, con circuitos para el lenguaje oral, los rostros y los números.","Reciclaje neuronal: la escritura es demasiado reciente para tener circuitos propios; la lectura \"recicla\" circuitos visuales preexistentes y los conecta con las áreas del lenguaje oral.","VWFA o \"caja de las letras\": corteza occipitotemporal ventral izquierda. Se especializa en letras y palabras, está en el mismo lugar en todas las culturas, reconoce palabras sin importar mayúsculas o tipografía, y su lesión produce alexia pura.","Qué cambia: la VWFA aparece en pocos meses de escolarización, según la experiencia lectora y no la edad; crece la respuesta fonológica del planum temporale (más conciencia fonológica); se refuerzan las conexiones entre visión y lenguaje oral. En el lector experto, lectura y habla convergen en las mismas áreas del significado.","Cuatro pilares del aprendizaje: atención (seleccionar lo relevante), compromiso activo (explorar, anticipar, probar), retroalimentación (saber qué se hizo mal) y consolidación (práctica, recuperación y sueño)."],e:"Dos chicos de 6 años: uno ya lee y otro no. En la resonancia, solo el lector activa la VWFA ante palabras escritas. La diferencia la hizo aprender a leer, no la edad.",rel:"8 (plasticidad), 14 (DBA y los 4 pilares), 15 (conciencia fonológica)."},
-{n:20,b:4,q:"¿Qué áreas están involucradas en la comprensión de textos?",r:"Comprender no es un acto único: es un recorrido de lo concreto a lo abstracto, sostenido por una red cerebral y por la memoria, la atención y los conocimientos previos.",d:["Niveles: contextual (situación, gestos, rutinas) → léxico (reconocer palabras y activar su significado) → morfosintáctico (quién hace qué a quién) → inferencial (deducir lo no dicho con conocimientos previos) → discursivo (tema, coherencia, cohesión) → pragmático (intención del autor, ironía, humor).","Procesos cognitivos: decodificación automática (libera recursos), atención sostenida, memoria de trabajo (retener lo leído mientras se integra lo nuevo), conocimientos previos para inferir y funciones ejecutivas para controlar si se entiende.","Vía auditiva (Ortiz Alonso): cóclea, tronco, tálamo → circunvolución de Heschl (41-42) → áreas 21-22, que integran con los programas frontales.","Comprender una palabra: discriminación acústica, procesamiento fonémico (temporal izquierdo) y acceso al significado con la memoria.","Comprender una frase: integrar semántica y sintaxis (zonas frontales, temporales y parietales izquierdas y fascículo arqueado).","En la lectura se suman la VWFA y la circunvolución angular. El hemisferio derecho aporta prosodia, sentido figurado, inferencias e ironía. La neuroimagen muestra redes bilaterales con predominio izquierdo."],e:"\"Juan llegó empapado y dejó el paraguas en el auto\". Hay que inferir que llovía y que no usó el paraguas. Requiere memoria, conocimientos previos y toda la red; es lo que suele fallar en chicos que \"leen bien pero no entienden\".",rel:"9 (niveles de comprensión en la detección), 18 y 19 (lectura)."}
-];
+/* ---------- tema claro / oscuro (se guarda en el dispositivo) ---------- */
+const TK='pl-theme',ICO={auto:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="8"/><path d="M12 4a8 8 0 010 16z" fill="currentColor"/></svg>',light:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>',dark:'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><path d="M20 14.5A8 8 0 019.5 4a8 8 0 1010.5 10.5z"/></svg>'},TN={auto:'automático (según el sistema)',light:'claro',dark:'oscuro'};
+let theme='auto';try{theme=localStorage.getItem(TK)||'auto'}catch(e){}
+function applyTheme(){const r=document.documentElement;if(theme==='auto')r.removeAttribute('data-ui');else r.setAttribute('data-ui',theme);const b=document.getElementById('thm');b.innerHTML=ICO[theme];b.setAttribute('aria-label','Tema: '+TN[theme]+'. Tocá para cambiar');const m=document.querySelector('meta[name=theme-color]');if(m){const d=theme==='dark'||(theme==='auto'&&getComputedStyle(r).colorScheme.trim()==='dark');m.content=d?'#1c1a16':'#f6f0e4'}}
+document.getElementById('thm').addEventListener('click',()=>{theme={auto:'light',light:'dark',dark:'auto'}[theme];try{localStorage.setItem(TK,theme)}catch(e){}applyTheme();const t=document.createElement('div');t.className='toast';t.textContent='Tema '+TN[theme];document.body.appendChild(t);setTimeout(()=>t.remove(),2000)});
+applyTheme();
+
+/* ---------- estado ---------- */
+const KEY='pl-final-v2';
+let S={st:{},fc:{},ev:{},step:{},qz:{},or:{},tx:{},last:0,upd:0};
+try{const old=localStorage.getItem('pl-final-v1');const r=localStorage.getItem(KEY);if(r)S=Object.assign(S,JSON.parse(r));else if(old){const o=JSON.parse(old);const map={0:0,1:1,2:2,3:3};S.st=o.st||{};Object.keys(S.st).forEach(k=>S.st[k]=map[S.st[k]]??0);S.fc=o.fc||{};S.ev=o.ev||{};S.tx=o.tx||{}}}catch(e){}
+let db=null,docRef=null,syncT=0;
+const save=()=>{S.upd=Date.now();try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}if(docRef){clearTimeout(syncT);syncT=setTimeout(push,1500)}};
+const slim=()=>({st:S.st,fc:S.fc,ev:S.ev,step:S.step,qz:S.qz,or:S.or,last:S.last,upd:S.upd});
+function push(){if(docRef)docRef.set(slim()).catch(()=>{})}
+(async()=>{try{const c=window.claude;if(!c||!c.use)return;const u=await c.use('user');db=await c.use('db');if(!u||!db)return;const id=await u.id();if(!id)return;docRef=db.collection('data/users/'+id).doc('progreso');const snap=await docRef.get();const r=snap.exists?snap.data():null;if(r&&(r.upd||0)>(S.upd||0)){Object.assign(S,r);try{localStorage.setItem(KEY,JSON.stringify(S))}catch(e){}route();toast('Progreso sincronizado con tu cuenta')}else push()}catch(e){}})();
+
+/* ---------- utilidades ---------- */
+const STN=['Pendiente','En estudio','Aprendida','Necesita repaso'],STC=['','sk','sg','tr'];
+const FCN=['No lo recuerdo','Lo estoy aprendiendo','Lo sé'];
+const TYP={def:'Definición',autor:'Autor',dif:'Diferencia',clas:'Clasificación',rel:'Relación',apl:'Aplicación'};
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const XT='<span class="tag x">Complemento</span> ';
+const md=s=>esc(s).replace(/\*\*(.+?)\*\*/g,'<b>$1</b>').replace(/(^|\(|\.\s|;\s)\+ /g,'$1'+XT);
+const plain=s=>String(s).replace(/\*\*/g,'').replace(/(^|\(|\.\s|;\s)\+ /g,'$1');
+const isX=s=>String(s).startsWith('+ ');
+const nrm=s=>String(s).toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g,'');
 const $=id=>document.getElementById(id);
-const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-const col=b=>getComputedStyle(document.documentElement).getPropertyValue(BL[b][1]).trim();
-const txt=b=>b===4?"#141821":"#fff";
-const LBL={ok:"Lo sé",mid:"Dudé",no:"No lo sé"};
-let st={};try{st=JSON.parse(localStorage.getItem("ruleta-psl")||"{}")}catch(e){st={}}
-const save=()=>{try{localStorage.setItem("ruleta-psl",JSON.stringify(st))}catch(e){}};
-let rot=0,cur=-1,tmr=null,left=120,spinning=false;
-const SEG=360/Q.length;
-const pt=(a,r)=>[200+r*Math.sin(a*Math.PI/180),200-r*Math.cos(a*Math.PI/180)];
-function drawWheel(){
-  const only=$("onlyHard").checked;
-  $("wheel").innerHTML=Q.map((q,i)=>{
-    const a0=i*SEG,a1=a0+SEG,[x0,y0]=pt(a0,190),[x1,y1]=pt(a1,190),[tx,ty]=pt(a0+SEG/2,160),dim=only&&st[q.n]==="ok";
-    return `<path d="M200 200L${x0.toFixed(2)} ${y0.toFixed(2)}A190 190 0 0 1 ${x1.toFixed(2)} ${y1.toFixed(2)}Z" fill="${col(q.b)}" opacity="${dim?.25:1}" style="stroke:var(--bg)" stroke-width="2"/><text x="${tx.toFixed(1)}" y="${ty.toFixed(1)}" text-anchor="middle" dominant-baseline="central" font-family="Lexend,sans-serif" font-weight="800" font-size="18" fill="${txt(q.b)}" opacity="${dim?.5:1}" transform="rotate(${(a0+SEG/2).toFixed(1)} ${tx.toFixed(1)} ${ty.toFixed(1)})">${q.n}</text>`;
-  }).join("")+`<circle cx="200" cy="200" r="194" fill="none" style="stroke:var(--ink)" stroke-width="4"/>`;
+const byN=n=>T.find(t=>t.n===n);
+const shuf=a=>{a=a.slice();for(let i=a.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));[a[i],a[j]]=[a[j],a[i]]}return a};
+const SH=['','Psicolingüística','Lenguaje','Condiciones','Piaget','Vigotsky','Chomsky','Bruner','Períodos críticos','Signos de alarma','Etapas','Precursor y predictor','Aprendizaje y lenguaje','Fisiológico y pedagógico','DBA','Conciencia fonológica','Escritura','Cerebro y escritura','Lectura','Dehaene','Comprensión'];
+const cards=[];T.forEach(t=>t.fc.forEach((c,i)=>cards.push({id:t.n+'-'+i,n:t.n,ty:c[0],f:c[1],b:c[2],k:c[3],x:c[4]==='1'})));
+const autOf=n=>AUT.filter(a=>a[4].includes(n));
+const gloOf=n=>GLO.filter(g=>g[2].includes(n));
+function toast(m){const d=document.createElement('div');d.className='toast';d.textContent=m;document.body.appendChild(d);setTimeout(()=>d.remove(),2400)}
+const touch=n=>{S.last=n;if(!S.st[n]){S.st[n]=1}save()};
+
+/* ---------- bloque pregunta-respuesta con corrección diferida ---------- */
+function qa(id,lvl,q,a,follow){
+  const v=S.tx[id]||'',rev=S.ev[id+'r'],done=S.ev[id];
+  return `<div class="qa" data-id="${id}">${lvl?`<span class="tag d">${esc(lvl)}</span>`:''}<div class="qq">${md(q)}</div>
+  <textarea id="t-${id}" aria-label="Tu respuesta" placeholder="Respondé como en el oral, sin mirar…">${esc(v)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="btn pri" data-act="rev" ${v.trim().length<15?'disabled':''}>Corregirme</button><span class="sub">La corrección aparece después de responder.</span></div>
+  <div class="ans" ${rev?'':'hidden'}><div class="model"><b>Respuesta modelo</b><p>${md(a)}</p></div>
+  <div class="row" style="margin-top:10px"><button class="btn sg${done===2?' sel':''}" data-act="ok">La tenía</button><button class="btn tr${done===1?' sel':''}" data-act="ko">Me faltaron cosas</button></div>
+  ${follow?`<div style="margin-top:12px">${qa(id+'f','Repregunta',follow[0],follow[1])}</div>`:''}</div></div>`;
 }
-function renderProg(){
-  $("prog").innerHTML=Q.map((q,i)=>`<button class="chip" type="button" data-i="${i}" data-s="${st[q.n]||""}" aria-label="Casillero ${q.n}${st[q.n]?", "+LBL[st[q.n]]:""}">${q.n}</button>`).join("");
-  const c={ok:0,mid:0,no:0};Q.forEach(q=>{if(st[q.n])c[st[q.n]]++});
-  $("stats").innerHTML=`<div><b>${c.ok}</b>Lo sé</div><div><b>${c.mid}</b>Dudé</div><div><b>${c.no}</b>No lo sé</div><div><b>${20-c.ok-c.mid-c.no}</b>Sin ver</div>`;
-  let h="",lb=-1;
-  Q.forEach((q,i)=>{if(q.b!==lb){lb=q.b;h+=`<p class="sub" style="margin:16px 0 8px;font-weight:600;color:var(--ink)">${esc(BL[q.b][0])}</p>`}
-    h+=`<button class="item" type="button" data-i="${i}"><span class="num" style="background:${col(q.b)};color:${txt(q.b)}">${q.n}</span><span>${esc(q.q)}</span>${st[q.n]?`<span class="st">${LBL[st[q.n]]}</span>`:""}</button>`});
-  $("vList").innerHTML=h;
+document.addEventListener('input',e=>{const t=e.target;if(t.tagName==='TEXTAREA'&&t.id.startsWith('t-')){const id=t.id.slice(2);S.tx[id]=t.value;try{localStorage.setItem(KEY,JSON.stringify(S))}catch(er){}const b=t.closest('.qa');if(b){const r=b.querySelector('[data-act=rev]');if(r)r.disabled=t.value.trim().length<15}}});
+
+/* ---------- vistas ---------- */
+const V={};
+const routeMeta={inicio:['Mi preparación para el final',0],preguntas:['Las 20 preguntas',0],flashcards:['Flashcards',0],practica:['Poner a prueba',0],progreso:['Mi progreso',0]};
+
+V.inicio=()=>{
+  const c=[0,0,0,0];T.forEach(t=>c[S.st[t.n]||0]++);
+  const known=cards.filter(x=>S.fc[x.id]===2).length,pct=Math.round((c[2]*1+c[1]*.4+c[3]*.4)/20*100);
+  const last=S.last?byN(S.last):null;
+  const next=last||T.find(t=>!S.st[t.n])||T[0];
+  return `<div class="stack">
+  <div><h2 style="font-size:28px">Mi preparación para el examen final</h2><p class="sub" style="margin:4px 0 0">20 preguntas, un recorrido de aprendizaje.</p></div>
+  <div class="card"><div class="row" style="justify-content:space-between"><span class="big">${pct}%</span><span class="sub">progreso general</span></div>
+  <div class="prog" style="margin:12px 0 14px"><i style="width:${pct}%"></i></div>
+  <div class="libreta">${T.map(t=>`<a class="s${S.st[t.n]||0}" href="#p-${t.n}" aria-label="Pregunta ${t.n}, ${STN[S.st[t.n]||0]}">${t.n}</a>`).join('')}</div>
+  <div class="legend"><span><i></i>Pendiente</span><span><i class="s1"></i>En estudio</span><span><i class="s2"></i>Aprendida</span><span><i class="s3"></i>Necesita repaso</span></div></div>
+  <div class="g2"><div class="card"><div class="big">${20-c[0]}</div><div class="sub">preguntas estudiadas</div></div><div class="card"><div class="big">${c[0]}</div><div class="sub">pendientes</div></div>
+  <div class="card"><div class="big">${known}<span class="sub" style="font-family:Inter"> / ${cards.length}</span></div><div class="sub">flashcards que sé</div></div><div class="card"><div class="big">${c[3]}</div><div class="sub">necesitan repaso</div></div></div>
+  <div class="card"><div class="sub">${last?'Último tema trabajado':'Para empezar'}</div><h3 style="font-size:20px;margin:4px 0 12px">${next.n}. ${esc(next.t)}</h3>
+  <div class="g2"><a class="btn pri" href="#p-${next.n}">Continuar estudiando</a><a class="btn sg" href="#recorrido-${next.n}">Ir al recorrido</a></div></div>
+  <div class="g2"><a class="btn sd" href="#repaso">Repaso general</a><a class="btn sk" href="#simulacro">Simulacro de examen</a><a class="btn sd" href="#oral">Examen oral</a><a class="btn sd" href="#flashcards">Flashcards</a></div>
+  <p class="sub">La etiqueta ${XT}marca contenido de bibliografía estándar que no está en tus apuntes (faltaron las Clases 6 y 10).</p></div>`;
+};
+
+V.preguntas=()=>`<div class="stack">${T.map(t=>`<a class="qitem" href="#p-${t.n}"><span class="n s${S.st[t.n]||0}">${t.n}</span><span><b>${esc(t.t)}</b><span class="tag ${['d','k','s','t'][S.st[t.n]||0]}" style="margin-top:6px">${STN[S.st[t.n]||0]}</span></span></a>`).join('')}</div>`;
+
+function unit(n){
+  const t=byN(n),r=R[n],s=S.st[n]||0;touch(n);
+  const kws=[...new Set(t.fc.flatMap(c=>c[3].split('·').map(x=>x.trim())).filter(Boolean))];
+  const L=['','Nivel 1 · Definiciones','Nivel 2 · Relaciones','Nivel 3 · Desarrollo','Nivel 4 · Como en el oral'];
+  const sec=(k,title,body,open)=>`<details class="sec"${open?' open':''}><summary><span class="k">${k}</span>${title}</summary><div class="secb">${body}</div></details>`;
+  return `<div class="stack" style="gap:12px"><div><span class="sub">Pregunta ${n} · ${esc(t.cl)}</span><h2 style="font-size:26px;margin-top:2px">${esc(t.t)}</h2></div>
+  <div><div class="sub" style="margin-bottom:6px">Marcar como</div><div class="status">${STN.map((x,i)=>`<button class="btn ${STC[i]||''}${i===s?' sel':''}" data-act="st" data-n="${n}" data-s="${i}">${x}</button>`).join('')}</div></div>
+  <div class="g2"><a class="btn pri" href="#recorrido-${n}">Recorrido guiado</a><a class="btn sg" href="#oral-${n}">Examen oral</a><button class="btn sd" data-act="deck" data-n="${n}">Sus flashcards</button><a class="btn sk" href="#practica-${n}">Practicar</a></div>
+  <div>
+  ${sec(1,'Pregunta original',`<p class="consigna">${esc(t.q)}</p>`,1)}
+  ${sec(2,'Respuesta desarrollada completa',r.resp.map(p=>`<p>${md(p)}</p>`).join(''))}
+  ${sec(3,'Explicación de los conceptos',`<p>${md(t.intro)}</p>${t.comp.map(p=>`<p>${md(p)}</p>`).join('')}<dl>${t.teo.map(([a,b])=>`<div><dt>${isX(a)?XT+esc(a.slice(2)):esc(a)}</dt><dd>${md(b)}</dd></div>`).join('')}</dl>`)}
+  ${sec(4,'Autores y teorías',autOf(n).map(a=>`<details class="mini"><summary>${isX(a[0])?XT+esc(a[0].slice(2)):esc(a[0])} · <span class="sub">${esc(a[1])}</span></summary><p style="margin:8px 0 4px">${esc(a[2])}</p><div class="sub">Conceptos: ${esc(a[3])}</div></details>`).join('')||'<p class="empty">Esta pregunta no se centra en un autor.</p>')}
+  ${sec(5,'Ejemplos aclaratorios',t.apl.map(([a,b])=>`<details class="mini"><summary>${md(a)}</summary><p style="margin:8px 0 0">${md(b)}</p></details>`).join(''))}
+  ${sec(6,'Conceptos clave',`<div class="kw">${kws.map(k=>`<span>${esc(k)}</span>`).join('')}</div><h3 style="font-size:16px;margin:16px 0 8px">Glosario del tema</h3><dl>${gloOf(n).map(g=>`<div><dt>${isX(g[0])?XT+esc(g[0].slice(2)):esc(g[0])}</dt><dd>${esc(g[1])}</dd></div>`).join('')}</dl>`)}
+  ${sec(7,'Síntesis para memorizar',`<ul class="cl">${t.rep.map(x=>`<li>${md(x)}</li>`).join('')}</ul>`)}
+  ${sec(8,'Relaciones con otros temas',`<ul class="cl">${r.rel.map(([m,x])=>`<li><a href="#p-${m}">${m}. ${esc(SH[m])}</a>: ${esc(x)}</li>`).join('')}</ul>`)}
+  ${sec(9,'Autoevaluación por niveles',t.ev.map((e,i)=>qa(n+'e'+i,L[e[0]],e[1],e[2])).join(''))}
+  ${sec(10,'Todas sus flashcards',t.fc.map(c=>`<details class="mini"><summary><span class="tag k">${TYP[c[0]]}</span> ${c[4]==='1'?XT:''}${esc(c[1])}</summary><p style="margin:8px 0 4px">${esc(c[2])}</p><div class="sub">Claves: ${esc(c[3])}</div></details>`).join(''))}
+  </div>
+  <div class="row" style="justify-content:space-between">${n>1?`<a class="btn" href="#p-${n-1}">← ${n-1}</a>`:'<span></span>'}${n<20?`<a class="btn" href="#p-${n+1}">${n+1} →</a>`:''}</div></div>`;
 }
-function pick(){
-  const pool=[];Q.forEach((q,i)=>{if($("onlyHard").checked&&st[q.n]==="ok")return;const w=st[q.n]==="no"?3:st[q.n]==="mid"?2:1;for(let k=0;k<w;k++)pool.push(i)});
-  if(!pool.length)return -1;
-  const u=[...new Set(pool)];let i;do{i=pool[Math.floor(Math.random()*pool.length)]}while(i===cur&&u.length>1);return i;
+
+/* recorrido */
+const STG=['Introducción al tema','Comprensión de conceptos','Desarrollo teórico','Autores y aportes','Ejemplos prácticos','Recuperación de memoria','Repaso final'];
+V.recorridos=()=>`<p class="sub" style="margin-top:0">Elegí una pregunta. Avanzás de etapa cuando vos decidas.</p><div class="stack">${T.map(t=>{const st=S.step[t.n]||0;return `<a class="qitem" href="#recorrido-${t.n}"><span class="n s${S.st[t.n]||0}">${t.n}</span><span style="flex:1"><b>${esc(t.t)}</b><span class="sub">Etapa ${Math.min(st+1,7)} de 7</span><div class="prog" style="margin-top:6px"><i style="width:${Math.round(st/6*100)}%"></i></div></span></a>`}).join('')}</div>`;
+function recorrido(n){
+  const t=byN(n);touch(n);let st=S.step[n]||0;const seen=S.step[n+'m']||st;
+  let body='';
+  if(st===0)body=`<p>${md(t.intro)}</p><p class="consigna">${esc(t.q)}</p>`;
+  if(st===1)body=t.comp.map(p=>`<p>${md(p)}</p>`).join('');
+  if(st===2)body=`<dl>${t.teo.map(([a,b])=>`<div><dt>${isX(a)?XT+esc(a.slice(2)):esc(a)}</dt><dd>${md(b)}</dd></div>`).join('')}</dl>`;
+  if(st===3)body=(autOf(n).map(a=>`<div class="card" style="margin-bottom:10px"><b>${isX(a[0])?XT+esc(a[0].slice(2)):esc(a[0])}</b> <span class="tag k">${esc(a[1])}</span><p style="margin:8px 0 4px">${esc(a[2])}</p><div class="sub">Conceptos: ${esc(a[3])} · Aparece en ${a[4].map(m=>`<a href="#p-${m}">${m}</a>`).join(', ')}</div></div>`).join(''))||'<p class="empty">Esta pregunta no se centra en un autor. Repasá los conceptos de la etapa anterior.</p>';
+  if(st===4)body=`<p class="sub">Pensá cómo lo analizarías antes de abrir.</p>${t.apl.map(([a,b])=>`<details class="mini"><summary>${md(a)}</summary><p style="margin:8px 0 0">${md(b)}</p></details>`).join('')}`;
+  if(st===5)body=`<p class="sub">Respondé de memoria. Abrí la pista solo si te trabás.</p><ul class="cl">${t.rec.map(q=>`<li>${md(q)}</li>`).join('')}</ul><details class="mini" style="margin-top:12px"><summary>Pista: síntesis</summary><ul class="cl" style="margin-top:8px">${t.rep.map(x=>`<li>${md(x)}</li>`).join('')}</ul></details>${qa(n+'e0','Ahora por escrito',t.ev[0][1],t.ev[0][2])}`;
+  if(st===6)body=`<ul class="cl">${t.rep.map(x=>`<li>${md(x)}</li>`).join('')}</ul><div class="g2" style="margin-top:16px"><a class="btn pri" href="#oral-${n}">Pasar al examen oral</a><button class="btn sd" data-act="deck" data-n="${n}">Practicar flashcards</button></div>`;
+  return `<div><span class="sub">Recorrido · Pregunta ${n}</span><h2 style="font-size:24px;margin:2px 0 12px">${esc(t.t)}</h2>
+  <div class="steps">${STG.map((x,i)=>`<button class="${i<st?'done':''}${i===st?' cur':''}" data-act="go" data-n="${n}" data-s="${i}" ${i>seen?'disabled':''} aria-label="Etapa ${i+1}: ${x}"></button>`).join('')}</div>
+  <div class="sub">Etapa ${st+1} de 7</div><h3 style="font-size:22px;margin:2px 0 14px">${STG[st]}</h3>
+  <div class="card">${body}</div>
+  <div class="g2" style="margin-top:14px">${st>0?`<button class="btn" data-act="go" data-n="${n}" data-s="${st-1}">Etapa anterior</button>`:'<span></span>'}${st<6?`<button class="btn pri" data-act="go" data-n="${n}" data-s="${st+1}">Continuar a ${STG[st+1].toLowerCase()}</button>`:`<a class="btn pri" href="#p-${n}">Volver a la pregunta</a>`}</div></div>`;
 }
-function spin(){
-  if(spinning)return;
-  closeSheet();showTab("rul");
-  const i=pick();
-  if(i<0){$("spin").textContent="¡Marcaste todas como sabidas!";setTimeout(()=>$("spin").textContent="Girar la ruleta",2200);return}
-  spinning=true;$("spin").disabled=true;$("hub").disabled=true;
-  const center=i*SEG+SEG/2,target=(360-center)%360,m=((rot%360)+360)%360;
-  rot+=360*5+((target-m+360)%360);
-  $("wheel").style.transform=`rotate(${rot}deg)`;
-  window.scrollTo({top:0,behavior:"smooth"});
-  const reduce=matchMedia("(prefers-reduced-motion:reduce)").matches;
-  setTimeout(()=>{spinning=false;$("spin").disabled=false;$("hub").disabled=false;openSheet(i,true)},reduce?60:4300);
+
+/* flashcards */
+let deck=[],di=0,flip=false,deckPend=null;
+V.flashcards=()=>{setTimeout(()=>{['fT','fM'].forEach(i=>$(i).addEventListener('change',buildDeck));if(deckPend){$('fT').value=String(deckPend.n);$('fM').value=deckPend.m||'all';deckPend=null}buildDeck()},0);
+  return `<p class="sub" style="margin-top:0">Leé el frente, respondé en voz alta y recién ahí tocá la tarjeta.</p>
+  <div class="g2" style="margin-bottom:10px"><select id="fT" aria-label="Pregunta"><option value="0">Todas las preguntas</option>${T.map(t=>`<option value="${t.n}">${t.n}. ${esc(SH[t.n])}</option>`).join('')}</select>
+  <select id="fM" aria-label="Modo"><option value="all">En orden</option><option value="mix">Mezcladas</option><option value="weak">Repasar las que no recordé</option><option value="new">Sin ver todavía</option></select></div><div id="cardbox"></div>`};
+function buildDeck(){const n=+$('fT').value,m=$('fM').value;
+  deck=cards.filter(c=>(!n||c.n===n)&&(m==='weak'?S.fc[c.id]===0||S.fc[c.id]===1:m==='new'?S.fc[c.id]==null:true));if(m==='mix')deck=shuf(deck);di=0;flip=false;renderCard()}
+function renderCard(anim){const box=$('cardbox');if(!box)return;
+  if(!deck.length){box.innerHTML='<p class="empty">No hay tarjetas en este modo. ¡Buena señal si elegiste «Repasar»!</p>';return}
+  const c=deck[di],r=S.fc[c.id],done=deck.filter(x=>S.fc[x.id]===2).length;
+  box.innerHTML=`<div class="row" style="justify-content:space-between;margin-bottom:6px"><span class="sub">Tarjeta ${di+1} de ${deck.length}</span><span class="sub">${done} sabidas</span></div><div class="prog" style="margin-bottom:12px"><i style="width:${Math.round((di+1)/deck.length*100)}%"></i></div>
+  <button class="fc${flip?' back':''}${anim?' flip':''}" data-act="flip"><span class="meta"><span>${c.n}. ${esc(SH[c.n])}</span><span>${TYP[c.ty]}</span></span>
+  ${flip?`<span class="ans">${esc(c.b)}</span><span class="k">Palabras clave: ${esc(c.k)}</span>${c.x?`<span>${XT}</span>`:''}`:`<span class="front">${esc(c.f)}</span>`}<span class="hint">${flip?'Tocá para ver el frente':'Tocá para dar vuelta'}${r!=null?' · última vez: '+FCN[r]:''}</span></button>
+  <div style="margin-top:12px">${flip?`<div class="stack" style="gap:8px"><button class="btn tr w" data-act="rate" data-r="0">No lo recuerdo</button><button class="btn sk w" data-act="rate" data-r="1">Lo estoy aprendiendo</button><button class="btn sg w" data-act="rate" data-r="2">Lo sé</button></div>`:`<div class="g2"><button class="btn" data-act="prev" ${di?'':'disabled'}>Anterior</button><button class="btn" data-act="next" ${di<deck.length-1?'':'disabled'}>Siguiente</button></div>`}</div>`}
+
+/* práctica */
+let quiz=null;
+const QT=[['mc','Opción múltiple'],['vf','Verdadero o falso'],['co','Completar conceptos'],['au','Relacionar autores y teorías'],['de','Preguntas de desarrollo'],['in','Integración entre temas']];
+V.practica=(n)=>`<p class="sub" style="margin-top:0">Cada respuesta se corrige con el material de la cursada y te dice qué concepto reforzar.</p>
+  <label class="sub" for="pT">Temas</label><select id="pT" style="margin:6px 0 14px"><option value="0">Todas las preguntas</option>${T.map(t=>`<option value="${t.n}"${n===t.n?' selected':''}>${t.n}. ${esc(SH[t.n])}</option>`).join('')}</select>
+  <div class="stack" style="gap:10px">${QT.map(([k,x])=>`<button class="btn w ${k==='in'||k==='de'?'sd':'sg'}" data-act="quiz" data-k="${k}">${x}</button>`).join('')}<button class="btn pri w" data-act="quiz" data-k="mix">Cuestionario mixto (10 preguntas)</button></div>`;
+function mcFrom(c){const pool=cards.filter(x=>x.id!==c.id&&x.ty===c.ty&&x.b!==c.b);const near=shuf(pool.filter(x=>x.n===c.n)),far=shuf(pool.filter(x=>x.n!==c.n));const ds=near.concat(far).slice(0,3).map(x=>x.b);const opts=shuf([c.b,...ds]);return{k:'mc',n:c.n,q:c.f,opts,ok:opts.indexOf(c.b),ex:c.b+' (claves: '+c.k+')',concept:c.f}}
+function buildQuiz(k,n){
+  const inN=x=>!n||x===n;let items=[];
+  const mc=()=>shuf(cards.filter(c=>inN(c.n))).map(mcFrom);
+  const vf=()=>shuf(VF.filter(v=>inN(v[0]))).map(v=>({k:'vf',n:v[0],q:v[1],ok:v[2],ex:v[3],concept:SH[v[0]]}));
+  const co=()=>shuf(CO.filter(v=>inN(v[0]))).map(v=>({k:'co',n:v[0],q:v[1],ans:v[2],ex:v[3],concept:SH[v[0]]}));
+  const au=()=>{const pool=shuf(AUT.filter(a=>!n||a[4].includes(n)));const sets=[];for(let i=0;i<pool.length;i+=4){const s=pool.slice(i,i+4);if(s.length>=2)sets.push({k:'au',n:s[0][4][0],set:s})}return sets.length?sets:[{k:'au',n:0,set:shuf(AUT).slice(0,4)}]};
+  const de=()=>shuf(T.filter(t=>inN(t.n)).flatMap(t=>t.ev.map((e,i)=>({k:'de',n:t.n,id:t.n+'e'+i,lv:'Nivel '+e[0],q:e[1],a:e[2]}))));
+  const inn=()=>shuf(REL.filter(r=>!n||r[2].includes(n))).map((r,i)=>({k:'in',n:r[2][0],id:'rel'+REL.indexOf(r),q:r[0],a:r[1],ts:r[2]}));
+  const F={mc,vf,co,au,de,in:inn};
+  if(k==='mix'){items=shuf([...mc().slice(0,3),...vf().slice(0,3),...co().slice(0,2),...au().slice(0,1),...de().slice(0,1)])}
+  else items=F[k]().slice(0,10);
+  quiz={k,items,i:0,score:0,answered:false,res:null};
 }
-function openSheet(i,timed){
-  cur=i;const q=Q[i];
-  $("stag").textContent=`Casillero ${q.n}`;$("stag").style.background=col(q.b);$("stag").style.color=txt(q.b);
-  $("sbody").innerHTML=`<p class="sub" style="margin:0 auto 6px">${esc(BL[q.b][0])}</p><h2 class="q" id="sq">${esc(q.q)}</h2>
-  <div class="how" id="how"><b>Respondé en voz alta</b> antes de mirar: definí, desarrollá, ejemplificá y relacioná con otro casillero.</div><div class="ans" id="ans"></div>`;
-  $("sbody").scrollTop=0;
-  $("sfoot").innerHTML=`<div><button class="pri" type="button" id="reveal">Ver respuesta completa</button></div>`;
-  $("reveal").onclick=reveal;
-  $("sheet").classList.add("open");document.body.style.overflow="hidden";
-  if(timed)startTimer();else{stopTimer();$("time").textContent="";$("tbarI").style.width="0"}
-  setTimeout(()=>$("close").focus(),50);
+function renderQuiz(){
+  const box=$('view');if(!quiz||!quiz.items.length){box.innerHTML='<p class="empty">No hay preguntas de ese tipo para ese tema. Probá con «Todas las preguntas».</p><a class="btn" href="#practica">Volver</a>';return}
+  if(quiz.i>=quiz.items.length){box.innerHTML=`<div class="card"><h2 style="font-size:24px">Terminaste</h2><p>${quiz.score} de ${quiz.items.filter(x=>x.k!=='de'&&x.k!=='in').length} correctas en las preguntas autocorregibles.</p><div class="g2"><a class="btn pri" href="#practica">Otro cuestionario</a><a class="btn sd" href="#progreso">Ver mi progreso</a></div></div>`;return}
+  const it=quiz.items[quiz.i],A=quiz.answered;let h=`<div class="row" style="justify-content:space-between"><span class="sub">${quiz.i+1} de ${quiz.items.length} · ${QT.find(x=>x[0]===it.k)[1]}</span>${it.n?`<a class="sub" href="#p-${it.n}">Pregunta ${it.n}</a>`:''}</div><div class="prog" style="margin:8px 0 16px"><i style="width:${Math.round(quiz.i/quiz.items.length*100)}%"></i></div>`;
+  const fb=(good,right)=>`<div class="${good?'model':'bad'}"><b>${good?'¡Correcto!':'Incorrecto'}</b><p style="margin:6px 0">${right?'Respuesta correcta: '+right+'<br>':''}${md(it.ex)}</p>${good?'':`<p style="margin:0">Reforzá: <a href="#p-${it.n}">${esc(it.concept)}</a> (pregunta ${it.n}).</p>`}</div>`;
+  if(it.k==='mc'){h+=`<h3 style="font-size:20px;margin-bottom:12px">${esc(it.q)}</h3>${it.opts.map((o,j)=>`<button class="opt${A?(j===it.ok?' ok':j===quiz.res?' no':''):''}" data-act="ans" data-v="${j}" ${A?'disabled':''}>${esc(o)}</button>`).join('')}${A?fb(quiz.res===it.ok,''):''}`}
+  if(it.k==='vf'){h+=`<h3 style="font-size:20px;margin-bottom:12px">${esc(it.q)}</h3><div class="g2"><button class="opt${A?(it.ok?' ok':quiz.res===1?' no':''):''}" data-act="ans" data-v="1" ${A?'disabled':''}>Verdadero</button><button class="opt${A?(!it.ok?' ok':quiz.res===0?' no':''):''}" data-act="ans" data-v="0" ${A?'disabled':''}>Falso</button></div>${A?fb((quiz.res===1)===it.ok,it.ok?'Verdadero':'Falso'):''}`}
+  if(it.k==='co'){h+=`<h3 style="font-size:20px;margin-bottom:12px">${esc(it.q).replace('___','<span class="tag d">_____</span>')}</h3><input type="text" id="coIn" aria-label="Completá" autocomplete="off" ${A?'disabled':''} value="${A?esc(quiz.res):''}"><div style="margin-top:10px">${A?fb(quiz.good,it.ans.split('|')[0]):'<button class="btn pri w" data-act="ans">Comprobar</button>'}</div>`}
+  if(it.k==='au'){const ops=it.opsOrder||(it.opsOrder=shuf(it.set.map(a=>a[1])));h+=`<h3 style="font-size:20px;margin-bottom:12px">Relacioná cada autor con su teoría o enfoque</h3>${it.set.map((a,j)=>`<div style="margin-bottom:12px"><b>${esc(a[0].replace(/^\+ /,''))}</b><select id="au${j}" style="margin-top:6px" ${A?'disabled':''}><option value="">Elegí…</option>${ops.map(o=>`<option${A&&quiz.res[j]===o?' selected':''}>${esc(o)}</option>`).join('')}</select>${A?`<div class="${quiz.res[j]===a[1]?'model':'bad'}" style="padding:10px;margin-top:6px">${quiz.res[j]===a[1]?'Correcto':'Era: '+esc(a[1])} · ${esc(a[2])}</div>`:''}</div>`).join('')}${A?'':'<button class="btn pri w" data-act="ans">Comprobar</button>'}`}
+  if(it.k==='de'||it.k==='in'){h+=qa(it.id,it.k==='in'?'Integra preguntas '+it.ts.join(', '):it.lv,it.q,it.a)+`<p class="sub">Autocorregite con la respuesta modelo y marcá cómo te fue.</p>`;quiz.answered=true}
+  if(quiz.answered)h+=`<button class="btn pri w" style="margin-top:14px" data-act="qnext">${quiz.i<quiz.items.length-1?'Siguiente':'Ver resultado'}</button>`;
+  box.innerHTML=h;
 }
-function reveal(){
-  stopTimer();const q=Q[cur];
-  $("how").remove();
-  $("ans").style.setProperty("--c",col(q.b));
-  $("ans").innerHTML=`<h3>RESPUESTA</h3><p>${esc(q.r)}</p><h3>DESARROLLO</h3><ul>${q.d.map(x=>`<li>${esc(x)}</li>`).join("")}</ul><h3>EJEMPLO</h3><p class="ej">${esc(q.e)}</p><h3>RELACIONAR CON</h3><p>${esc(q.rel)}</p>${q.nota?`<p class="note">${esc(q.nota)}</p>`:""}`;
-  $("sfoot").innerHTML=`<div class="rate" style="display:grid"><button class="r-ok" type="button" data-r="ok">Lo sé</button><button class="r-mid" type="button" data-r="mid">Dudé</button><button class="r-no" type="button" data-r="no">No lo sé</button></div>`;
-  $("sfoot").querySelectorAll("[data-r]").forEach(b=>b.onclick=()=>{st[q.n]=b.dataset.r;save();renderProg();drawWheel();closeSheet()});
+function answer(v){const it=quiz.items[quiz.i];let good=false;
+  if(it.k==='mc'){quiz.res=+v;good=+v===it.ok}
+  if(it.k==='vf'){quiz.res=+v;good=(+v===1)===it.ok}
+  if(it.k==='co'){const val=$('coIn').value;if(!val.trim())return;quiz.res=val;good=it.ans.split('|').some(a=>nrm(val).trim()===nrm(a));quiz.good=good}
+  if(it.k==='au'){quiz.res=it.set.map((a,j)=>$('au'+j).value);if(quiz.res.some(x=>!x))return toast('Completá todos');good=quiz.res.every((x,j)=>x===it.set[j][1])}
+  if(good)quiz.score++;else if(it.n){S.qz[it.n]=(S.qz[it.n]||0)+1;save()}
+  quiz.answered=true;renderQuiz()}
+
+/* examen oral */
+const conceptsOf=n=>{const t=byN(n);const base=t.teo.map(x=>plain(x[0]).replace(/\(.*?\)/g,'').replace(/^.*?·\s*/,'').trim());const kw=t.fc.flatMap(c=>c[3].split('·').map(x=>x.trim()));return [...new Set(base.concat(kw))].filter(x=>x.length>2).slice(0,16)};
+const hit=(txt,c)=>{const words=nrm(c).split(/[^a-z0-9ñ]+/).filter(w=>w.length>3);if(!words.length)return nrm(txt).includes(nrm(c));const got=words.filter(w=>nrm(txt).includes(w.slice(0,Math.max(4,w.length-2))));return got.length>=Math.ceil(words.length/2)};
+let oralN=0;
+V.oral=(n)=>{
+  if(!n)return `<p class="sub" style="margin-top:0">La profe te toma una de las 20. Respondés por escrito como lo dirías en voz alta, y después comparás con los conceptos fundamentales.</p><button class="btn pri w" data-act="oralr">Pregunta al azar</button><div class="stack" style="margin-top:14px">${T.map(t=>`<a class="qitem" href="#oral-${t.n}"><span class="n s${S.st[t.n]||0}">${t.n}</span><span><b>${esc(t.t)}</b>${S.or[t.n]?`<span class="sub">Último intento: ${S.or[t.n]}% de conceptos</span>`:''}</span></a>`).join('')}</div>`;
+  const t=byN(n);touch(n);oralN=n;const v=S.tx['or'+n]||'';
+  return `<div class="card" style="background:var(--sand);color:var(--sandink);border:0"><div class="sub" style="color:inherit">La profe pregunta · Casillero ${n}</div><p style="font-family:Literata,serif;font-size:19px;margin:8px 0 0">«${esc(t.q)}»</p></div>
+  <textarea id="t-or${n}" style="margin-top:14px;min-height:220px" aria-label="Tu respuesta" placeholder="Desarrollá tu respuesta: definí, nombrá autores, relacioná y dá un ejemplo…">${esc(v)}</textarea>
+  <button class="btn pri w" style="margin-top:10px" data-act="oraleval" data-n="${n}">Entregar respuesta</button><div id="oralfb"></div>`};
+function oralEval(n){const t=byN(n),txt=($('t-or'+n)||{}).value||'';if(txt.trim().split(/\s+/).length<15)return toast('Escribí al menos unas líneas antes de entregar');
+  const cs=conceptsOf(n),got=cs.filter(c=>hit(txt,c)),miss=cs.filter(c=>!hit(txt,c)),pct=Math.round(got.length/cs.length*100);
+  const auts=autOf(n).map(a=>a[0].replace(/^\+ /,'')).filter(a=>!nrm(txt).includes(nrm(a.split(' ').slice(-1)[0])));
+  const words=txt.trim().split(/\s+/).length,sug=[];
+  if(words<120)sug.push('Tu respuesta es corta para un oral: desarrollá cada concepto con una oración que lo defina y otra que lo explique.');
+  if(auts.length)sug.push('No nombraste a: '+auts.join(', ')+'. En el oral, citá al autor junto con su concepto.');
+  if(!/ejemplo|por ejemplo|caso|como cuando/i.test(txt))sug.push('Sumá un ejemplo concreto; la profe suele pedirlo. Tenés varios en «Ejemplos aclaratorios».');
+  if(!/psicopedag/i.test(txt))sug.push('Cerrá con la importancia para la Psicopedagogía: muestra que podés aplicar el tema.');
+  if(miss.length>cs.length/2)sug.push('Te faltaron más de la mitad de los conceptos centrales: volvé al recorrido antes de reintentar.');
+  if(!sug.length)sug.push('Muy completa. Practicala en voz alta y cronometrá unos 3 a 5 minutos.');
+  const verdict=pct>=75?'Muy bien. Se nota que lo estudiaste; ajustá los detalles que faltan.':pct>=45?'Aprobaría con lo justo. Tenés la idea general, pero un docente exigente te va a repreguntar lo que falta.':'Así no alcanza. Te falta la estructura básica del tema; trabajalo de nuevo con el recorrido.';
+  S.or[n]=pct;if(pct<45)S.st[n]=3;save();
+  const fol=t.ev.find(e=>e[0]===2)||t.ev[0];
+  $('oralfb').innerHTML=`<div class="card" style="margin-top:14px"><div class="row" style="justify-content:space-between"><span class="big">${pct}%</span><span class="sub">de conceptos fundamentales</span></div><div class="prog" style="margin:10px 0"><i style="width:${pct}%"></i></div><p style="margin:0"><b>Devolución:</b> ${verdict}</p></div>
+  <div class="card" style="margin-top:10px"><b>Mencionaste</b><div class="kw" style="margin-top:8px">${got.map(c=>`<span style="background:var(--sagebg);color:var(--sageink)">${esc(c)}</span>`).join('')||'<span class="empty">Ninguno de los conceptos centrales</span>'}</div>
+  <b style="display:block;margin-top:14px">Te olvidaste</b><div class="kw" style="margin-top:8px">${miss.map(c=>`<span style="background:var(--terrabg);color:var(--terraink)">${esc(c)}</span>`).join('')||'<span class="empty">Nada importante</span>'}</div>
+  <p class="sub" style="margin:10px 0 0">La comparación busca las palabras de cada concepto: si lo dijiste con otras palabras, revisalo vos con la respuesta modelo.</p></div>
+  <div class="card" style="margin-top:10px"><b>Cómo mejorar tu explicación</b><ul class="cl" style="margin-top:8px">${sug.map(s=>`<li>${esc(s)}</li>`).join('')}</ul></div>
+  <details class="sec" style="margin-top:10px"><summary><span class="k">✓</span>Respuesta modelo</summary><div class="secb">${R[n].resp.map(p=>`<p>${md(p)}</p>`).join('')}</div></details>
+  <div style="margin-top:10px">${qa('orf'+n,'Repregunta de la profe',fol[1],fol[2])}</div>
+  <div class="g2"><a class="btn sd" href="#recorrido-${n}">Repasar el tema</a><button class="btn pri" data-act="oralr">Otra al azar</button></div>`;
+  $('oralfb').scrollIntoView({behavior:'smooth',block:'start'})}
+
+/* simulacro final */
+let sim=[];
+function buildSim(){const weak=T.filter(t=>S.st[t.n]===3).map(t=>t.n);let ns=shuf(T.map(t=>t.n)).slice(0,6);weak.slice(0,3).forEach((w,i)=>{if(!ns.includes(w))ns[i]=w});
+  const st=Date.now()%1e6;sim=ns.map(n=>{const t=byN(n),q4=t.ev.find(e=>e[0]===4),q2=t.ev.find(e=>e[0]===2);return{id:'s'+n+'-'+st,lv:'Pregunta '+n,q:q4[1],a:q4[2],f:[q2[1],q2[2]]}});
+  shuf(REL).slice(0,2).forEach((r,i)=>sim.push({id:'sr'+i+'-'+st,lv:'Integradora · preguntas '+r[2].join(', '),q:r[0],a:r[1]}));
+  shuf(cards.filter(c=>c.ty==='autor'||c.ty==='dif')).slice(0,3).forEach((c,i)=>sim.push({id:'sa'+i+'-'+st,lv:'Autores y teorías · pregunta '+c.n,q:c.f,a:c.b}));
+  shuf(T).slice(0,1).forEach(t=>{const e=t.ev.find(x=>x[0]===3);sim.push({id:'sd-'+st,lv:'Desarrollo · pregunta '+t.n,q:e[1],a:e[2]})})}
+V.simulacro=()=>`<p class="sub" style="margin-top:0">Seis consignas al azar (prioriza las marcadas «Necesita repaso»), dos integradoras, tres de autores y una de desarrollo. Cada consigna trae su repregunta.</p><button class="btn pri w" data-act="sim">${sim.length?'Armar otro simulacro':'Armar simulacro'}</button><div style="margin-top:14px">${sim.map(s=>qa(s.id,s.lv,s.q,s.a,s.f)).join('')}</div>`;
+
+/* repaso general */
+V.repaso=()=>{const weak=T.filter(t=>S.st[t.n]===3||(S.qz[t.n]||0)>=2||(S.or[t.n]!=null&&S.or[t.n]<45));const pend=cards.filter(c=>S.fc[c.id]===0||S.fc[c.id]===1).length;
+  return `<div class="stack"><div class="g2"><button class="btn tr" data-act="deck" data-n="0" data-m="weak">Flashcards pendientes (${pend})</button><a class="btn pri" href="#simulacro">Simulacro final</a></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:8px">Temas que requieren más estudio</h3>${weak.length?`<div class="stack" style="gap:8px">${weak.map(t=>`<a class="btn tr w" style="justify-content:flex-start" href="#p-${t.n}">${t.n}. ${esc(t.t)}</a>`).join('')}</div>`:'<p class="empty" style="margin:0">Ninguno por ahora: aparecen acá los marcados «Necesita repaso», los que fallás en la práctica o en el oral.</p>'}</div>
+  <h3 style="font-size:20px">Síntesis y palabras clave de las 20</h3>
+  <div>${T.map(t=>`<details class="sec"><summary><span class="k">${t.n}</span>${esc(t.t)}</summary><div class="secb"><ul class="cl">${t.rep.map(x=>`<li>${md(x)}</li>`).join('')}</ul><div class="kw" style="margin-top:12px">${[...new Set(t.fc.flatMap(c=>c[3].split('·').map(x=>x.trim())))].map(k=>`<span>${esc(k)}</span>`).join('')}</div><a class="btn" style="margin-top:12px" href="#p-${t.n}">Abrir la pregunta</a></div></details>`).join('')}</div>
+  <h3 style="font-size:20px">Preguntas de integración</h3><div>${REL.map((r,i)=>qa('rel'+i,'Integra preguntas '+r[2].join(', '),r[0],r[1])).join('')}</div></div>`};
+
+/* glosario y autores */
+V.glosario=()=>`<input type="search" id="gq" placeholder="Buscar un término…" aria-label="Buscar en el glosario"><p class="sub">${GLO.length} términos en orden alfabético.</p><div id="glist"></div>`;
+function drawGlo(){const q=nrm(($('gq')||{}).value||'');const L=GLO.slice().sort((a,b)=>nrm(a[0].replace(/^\+ /,'')).localeCompare(nrm(b[0].replace(/^\+ /,'')))).filter(g=>!q||nrm(g[0]+' '+g[1]).includes(q));let cur='';
+  $('glist').innerHTML=L.map(g=>{const name=g[0].replace(/^\+ /,''),f=nrm(name)[0].toUpperCase();const head=f!==cur?(cur=f,`<h3 style="font-size:20px;margin:18px 0 8px;color:var(--sage)">${f}</h3>`):'';return head+`<div class="card" style="margin-bottom:8px;padding:14px"><b>${isX(g[0])?XT:''}${esc(name)}</b><p style="margin:4px 0 6px">${esc(g[1])}</p><div class="sub">Preguntas: ${g[2].map(m=>`<a href="#p-${m}">${m}</a>`).join(', ')}</div></div>`}).join('')||'<p class="empty">Sin resultados.</p>'}
+V.autores=()=>`<div class="stack">${AUT.map(a=>`<div class="card"><h3 style="font-size:19px">${isX(a[0])?XT:''}${esc(a[0].replace(/^\+ /,''))}</h3><span class="tag k" style="margin-top:6px">${esc(a[1])}</span><p style="margin:10px 0 6px">${esc(a[2])}</p><div class="sub">Conceptos asociados: ${esc(a[3])}</div><div class="sub">Aparece en: ${a[4].map(m=>`<a href="#p-${m}">${m}. ${esc(SH[m])}</a>`).join(' · ')}</div></div>`).join('')}</div>`;
+
+/* buscador */
+V.buscar=()=>`<input type="search" id="sq" placeholder="Buscá un concepto, autor o palabra…" aria-label="Buscar" autofocus><div id="sres" style="margin-top:14px"></div>`;
+function drawSearch(){const q=nrm(($('sq')||{}).value||'').trim();const out=$('sres');if(q.length<3){out.innerHTML='<p class="empty">Escribí al menos 3 letras.</p>';return}
+  const snip=s=>{const p=plain(s),i=nrm(p).indexOf(q);const a=Math.max(0,i-60);return (a?'…':'')+esc(p.slice(a,i))+'<span class="hl">'+esc(p.slice(i,i+q.length))+'</span>'+esc(p.slice(i+q.length,i+q.length+90))+'…'};
+  const res=[];T.forEach(t=>{const src=[t.t,t.q,t.intro,...t.comp,...t.teo.flat(),...t.rep,...R[t.n].resp,...t.apl.flat()];const m=src.find(s=>nrm(plain(s)).includes(q));if(m)res.push(`<a class="qitem" href="#p-${t.n}"><span class="n">${t.n}</span><span><b>${esc(t.t)}</b><span class="sub">${snip(m)}</span></span></a>`)});
+  GLO.filter(g=>nrm(g[0]+' '+g[1]).includes(q)).forEach(g=>res.push(`<a class="qitem" href="#glosario"><span class="n">G</span><span><b>${esc(g[0].replace(/^\+ /,''))}</b><span class="sub">${esc(g[1])}</span></span></a>`));
+  AUT.filter(a=>nrm(a.slice(0,4).join(' ')).includes(q)).forEach(a=>res.push(`<a class="qitem" href="#autores"><span class="n">A</span><span><b>${esc(a[0].replace(/^\+ /,''))}</b><span class="sub">${esc(a[1])} · ${esc(a[2])}</span></span></a>`));
+  const fcs=cards.filter(c=>nrm(c.f+' '+c.b).includes(q));if(fcs.length)res.push(`<button class="btn sd w" data-act="deckq">${fcs.length} flashcards con «${esc(q)}»</button>`);
+  out.innerHTML=res.length?`<div class="stack" style="gap:10px">${res.join('')}</div>`:'<p class="empty">Sin resultados.</p>'}
+
+/* progreso */
+V.progreso=()=>{const c=[0,0,0,0];T.forEach(t=>c[S.st[t.n]||0]++);
+  return `<div class="stack"><div class="g2">${STN.map((x,i)=>`<div class="card"><div class="big">${c[i]}</div><div class="sub">${x}</div></div>`).join('')}</div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:10px">Por pregunta</h3><div class="stack" style="gap:12px">${T.map(t=>{const ids=t.fc.map((x,i)=>t.n+'-'+i),ok=ids.filter(i=>S.fc[i]===2).length;return `<a href="#p-${t.n}" style="text-decoration:none;color:inherit"><div class="row" style="justify-content:space-between;flex-wrap:nowrap"><span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap"><b>${t.n}.</b> ${esc(SH[t.n])}</span><span class="tag ${['d','k','s','t'][S.st[t.n]||0]}" style="flex:none">${STN[S.st[t.n]||0]}</span></div><div class="prog" style="margin-top:6px"><i style="width:${Math.round(ok/ids.length*100)}%"></i></div><div class="sub" style="font-size:13.5px">${ok}/${ids.length} flashcards · ${S.qz[t.n]||0} errores en práctica${S.or[t.n]!=null?' · oral '+S.or[t.n]+'%':''}</div></a>`}).join('')}</div></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:6px">Guardar y pasar a otro dispositivo</h3><p class="sub" style="margin-top:0">${docRef?'Tu progreso se guarda en tu cuenta de Claude y se sincroniza solo al abrir esta página en otro dispositivo.':'Tu progreso se guarda en este navegador.'} Igual podés exportarlo como respaldo.</p>
+  <div class="g2"><button class="btn sg" data-act="exp">Exportar progreso</button><label class="btn sd" for="impf">Importar archivo</label></div><input type="file" id="impf" accept=".json,application/json" hidden>
+  <details class="mini" style="margin-top:10px"><summary>Copiar o pegar como texto</summary><textarea id="expt" style="margin-top:8px;font-size:13px" aria-label="Progreso en texto"></textarea><div class="g2" style="margin-top:8px"><button class="btn" data-act="expt">Mostrar mi progreso</button><button class="btn" data-act="impt">Importar este texto</button></div></details></div>
+  <div class="card"><h3 style="font-size:19px;margin-bottom:10px">Apariencia</h3><div class="status" style="grid-template-columns:repeat(3,minmax(0,1fr))">${[['auto','Automático'],['light','Claro'],['dark','Oscuro']].map(([k,x])=>`<button class="btn ${k===theme?'sel':''}" data-act="theme" data-t="${k}">${x}</button>`).join('')}</div><p class="sub" style="margin:8px 0 0">Se guarda en este dispositivo.</p></div>
+  <button class="btn tr w" data-act="reset">Borrar todo mi progreso</button></div>`};
+function importData(txt){try{const o=JSON.parse(txt);if(!o||typeof o!=='object'||!o.st)throw 0;S=Object.assign({st:{},fc:{},ev:{},step:{},qz:{},or:{},tx:{},last:0},o);save();toast('Progreso importado');route()}catch(e){toast('Ese archivo no es un progreso válido')}}
+
+/* ---------- eventos ---------- */
+document.addEventListener('click',async e=>{const b=e.target.closest('[data-act]');if(!b)return;const a=b.dataset.act,box=b.closest('.qa'),id=box&&box.dataset.id;
+  if(a==='rev'){S.ev[id+'r']=1;save();box.querySelector('.ans').hidden=false}
+  if(a==='ok'||a==='ko'){S.ev[id]=a==='ok'?2:1;save();box.querySelectorAll(':scope>.ans>.row .btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel')}
+  if(a==='st'){S.st[+b.dataset.n]=+b.dataset.s;save();b.parentElement.querySelectorAll('.btn').forEach(x=>x.classList.remove('sel'));b.classList.add('sel');toast('Marcada como «'+STN[+b.dataset.s]+'»')}
+  if(a==='go'){S.step[b.dataset.n]=+b.dataset.s;S.step[b.dataset.n+'m']=Math.max(S.step[b.dataset.n+'m']||0,+b.dataset.s);save();route();scrollTo(0,0)}
+  if(a==='deck'){deckPend={n:+b.dataset.n,m:b.dataset.m};location.hash='flashcards'}
+  if(a==='deckq'){deck=cards.filter(c=>nrm(c.f+' '+c.b).includes(nrm($('sq').value)));location.hash='flashcards-q'}
+  if(a==='flip'){flip=!flip;renderCard(1)}
+  if(a==='rate'){S.fc[deck[di].id]=+b.dataset.r;save();if(di<deck.length-1)di++;else toast('Terminaste este mazo');flip=false;renderCard()}
+  if(a==='prev'){di=Math.max(0,di-1);flip=false;renderCard()}
+  if(a==='next'){di=Math.min(deck.length-1,di+1);flip=false;renderCard()}
+  if(a==='quiz'){buildQuiz(b.dataset.k,+$('pT').value);location.hash='quiz'}
+  if(a==='ans')answer(b.dataset.v);
+  if(a==='qnext'){quiz.i++;quiz.answered=false;quiz.res=null;renderQuiz();scrollTo(0,0)}
+  if(a==='oralr'){location.hash='oral-'+(1+Math.floor(Math.random()*20))}
+  if(a==='oraleval')oralEval(+b.dataset.n);
+  if(a==='sim'){buildSim();$('view').innerHTML=V.simulacro()}
+  if(a==='exp'){const data=JSON.stringify(S);try{const d=await window.claude?.use?.('downloads');if(d){await d.save({filename:'progreso-final-psicologia.json',data});return}}catch(er){}$('expt').value=data;$('expt').closest('details').open=true;toast('Copiá el texto y guardalo')}
+  if(a==='theme'){theme=b.dataset.t;try{localStorage.setItem(TK,theme)}catch(er){}applyTheme();b.parentElement.querySelectorAll('.btn').forEach(x=>x.classList.toggle('sel',x===b))}
+  if(a==='expt'){$('expt').value=JSON.stringify(S)}
+  if(a==='impt')importData($('expt').value);
+  if(a==='reset'){if(b.dataset.c){S={st:{},fc:{},ev:{},step:{},qz:{},or:{},tx:{},last:0};save();route();toast('Progreso borrado')}else{b.dataset.c=1;b.textContent='Tocá de nuevo para confirmar'}}
+});
+document.addEventListener('change',e=>{if(e.target.id==='impf'&&e.target.files[0]){e.target.files[0].text().then(importData)}});
+document.addEventListener('keydown',e=>{if(!$('cardbox')||/TEXTAREA|SELECT|INPUT/.test(e.target.tagName))return;
+  if(e.key===' '){e.preventDefault();flip=!flip;renderCard(1)}else if(e.key==='ArrowRight'){di=Math.min(deck.length-1,di+1);flip=false;renderCard()}else if(e.key==='ArrowLeft'){di=Math.max(0,di-1);flip=false;renderCard()}});
+document.addEventListener('input',e=>{if(e.target.id==='gq')drawGlo();if(e.target.id==='sq')drawSearch()});
+$('back').addEventListener('click',()=>{if(history.length>1)history.back();else location.hash='inicio'});
+
+/* ---------- router ---------- */
+function route(){
+  const h=location.hash.slice(1)||'inicio';let m,html,title,tab=null,top=true;
+  if(routeMeta[h]){[title]=routeMeta[h];tab=h;html=V[h]();top=false}
+  else if((m=h.match(/^p-(\d+)$/))&&byN(+m[1])){title='Pregunta '+m[1];tab='preguntas';html=unit(+m[1])}
+  else if((m=h.match(/^recorrido-(\d+)$/))&&byN(+m[1])){title='Recorrido '+m[1];html=recorrido(+m[1])}
+  else if((m=h.match(/^oral-(\d+)$/))&&byN(+m[1])){title='Examen oral';html=V.oral(+m[1])}
+  else if((m=h.match(/^practica-(\d+)$/))&&byN(+m[1])){title='Poner a prueba';tab='practica';html=V.practica(+m[1])}
+  else if(h==='quiz'){title='Cuestionario';tab='practica';html='';setTimeout(renderQuiz,0)}
+  else if(h==='flashcards-q'){title='Flashcards';tab='flashcards';html='<div id="cardbox"></div>';di=0;flip=false;setTimeout(renderCard,0)}
+  else if(V[h]){title={recorridos:'Recorridos',oral:'Examen oral',repaso:'Repaso general',glosario:'Glosario',autores:'Autores',buscar:'Buscar',simulacro:'Simulacro final'}[h];html=V[h]()}
+  else{location.hash='inicio';return}
+  $('view').innerHTML=html;$('ttl').textContent=title;$('back').hidden=!top&&h==='inicio';
+  if(h==='inicio')$('back').hidden=true;else $('back').hidden=false;
+  document.querySelectorAll('#bnav a').forEach(a=>a.classList.toggle('on',a.dataset.v===tab));
+  document.querySelectorAll('#chips a').forEach(a=>a.classList.toggle('on',a.getAttribute('href')==='#'+h.replace(/-\d+$/,'').replace('recorrido','recorridos')));
+  if(h==='glosario')drawGlo();if(h==='buscar'){drawSearch();setTimeout(()=>$('sq')&&$('sq').focus(),50)}
+  scrollTo(0,0);
 }
-function closeSheet(){stopTimer();$("sheet").classList.remove("open");document.body.style.overflow=""}
-function startTimer(){stopTimer();left=120;tick();tmr=setInterval(()=>{left--;tick();if(left<=0){stopTimer();$("time").textContent="¡Tiempo!";try{navigator.vibrate&&navigator.vibrate(200)}catch(e){}}},1000)}
-function stopTimer(){if(tmr){clearInterval(tmr);tmr=null}}
-function tick(){$("time").textContent=`${Math.floor(left/60)}:${String(left%60).padStart(2,"0")}`;$("tbarI").style.width=(left/120*100)+"%"}
-function showTab(t){const r=t==="rul";$("tRul").setAttribute("aria-selected",r);$("tList").setAttribute("aria-selected",!r);$("vRul").hidden=!r;$("vProg").hidden=!r;$("vList").hidden=r}
-$("legend").innerHTML=BL.map(b=>`<span style="--c:var(${b[1]})">${esc(b[0])}</span>`).join("");
-$("spin").onclick=spin;$("hub").onclick=spin;
-$("close").onclick=closeSheet;
-document.addEventListener("keydown",e=>{if(e.key==="Escape")closeSheet()});
-$("onlyHard").onchange=drawWheel;
-$("tRul").onclick=()=>showTab("rul");$("tList").onclick=()=>showTab("list");
-$("prog").onclick=e=>{const c=e.target.closest(".chip");if(c)openSheet(+c.dataset.i,false)};
-$("vList").onclick=e=>{const c=e.target.closest(".item");if(c)openSheet(+c.dataset.i,false)};
-$("reset").onclick=()=>{st={};save();renderProg();drawWheel()};
-new MutationObserver(drawWheel).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
-drawWheel();renderProg();
+window.addEventListener('hashchange',route);route();
 }
 </script>
-</body>
-</html>
+
+</body></html>
